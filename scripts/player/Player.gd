@@ -6,18 +6,21 @@ class_name Player extends CharacterBody2D
 @onready var ui_comp: UIComponent = $UIComponent
 @onready var shooting: ShootingComponent = $ShootingComponent
 
-#хп
+#системы
 @onready var hp_sys = $HealthSystem
 @onready var energy_sys: EnergySystem = $EnergySystem
+@onready var hunger_sys = $HungerSystem
 
 func _ready() -> void:
 	input_component.debug_checkinventorysig.connect(checkInventory)
 	
-	#хп
+	#системы
 	hp_sys.hp_changed.connect(_on_hp_changed)
 	ui_comp.update_hp_lab(hp_sys.hp, hp_sys.maxhp)
 	energy_sys.energy_changed.connect(_on_energy_changed)
 	ui_comp.update_energy_label(energy_sys.energy, energy_sys.max_energy)
+	hunger_sys.hunger_changed.connect(_on_hunger_changed)
+	ui_comp.update_hunger_label(hunger_sys.hunger, hunger_sys.max_hunger)
 	
 	
 func checkInventory() -> void: # debug only
@@ -28,6 +31,7 @@ func checkInventory() -> void: # debug only
 		print("selected item name: ", selected_item.display_name, ", amount: ", inventory_comp.inventory.count(selected_item))
 	
 
+#системы
 func take_damage(amount: int) -> void:
 	hp_sys.take_damage(amount)
 
@@ -36,6 +40,9 @@ func _on_hp_changed(new_hp: int) -> void:
 
 func _on_energy_changed(current_energy: float) -> void:
 	ui_comp.update_energy_label(current_energy, energy_sys.max_energy)
+
+func _on_hunger_changed(current_hunger: float) -> void:
+	ui_comp.update_hunger_label(current_hunger, hunger_sys.max_hunger)
 
 func collect(item_id: StringName, amount: int) -> int:
 	var item: ItemData = ItemDatabase.create_item(item_id)

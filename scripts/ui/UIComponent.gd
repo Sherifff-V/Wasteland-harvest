@@ -9,6 +9,7 @@ signal harvestable_nearby_changed(is_near: bool)
 @onready var player: Node2D = get_parent()
 @onready var hp_label: Label = get_tree().current_scene.get_node("UI/HealthContainer/HealthLabel")
 @onready var energy_label: Label = get_tree().current_scene.get_node("UI/EnergyContainer/EnergyLabel")
+@onready var hunger_label: Label = get_tree().current_scene.get_node("UI/HungerContainer/HungerLabel")
 
 var _was_near := false
 
@@ -29,3 +30,6 @@ func update_hp_lab(hp  : int, maxhp : int) -> void:
 
 func update_energy_label(energy: float, max_energy: float) -> void:
 	energy_label.text = "Energy: %d/%d" % [ceili(energy), ceili(max_energy)]
+
+func update_hunger_label(hunger: float, max_hunger: float) -> void:
+	hunger_label.text = "Hunger: %d/%d" % [ceili(hunger), ceili(max_hunger)]

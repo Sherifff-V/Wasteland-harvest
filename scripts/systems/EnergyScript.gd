@@ -18,6 +18,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if GameClock.isPaused or GameClock.time_length <= 0.0:
 		return
+	if health_system != null and health_system.isDead:
+		return
 
 	var drain_per_second: float = max_energy * passive_drain_per_day_ratio / GameClock.time_length
 	_set_energy(energy - drain_per_second * delta)
@@ -27,6 +29,12 @@ func consume_energy(amount: float) -> void:
 	if amount <= 0.0:
 		return
 	_set_energy(energy - amount)
+
+
+func restore_energy(amount: float) -> void:
+	if amount <= 0.0 or (health_system != null and health_system.isDead):
+		return
+	_set_energy(energy + amount)
 
 
 func increase_passive_drain(additional_daily_ratio: float) -> void:
