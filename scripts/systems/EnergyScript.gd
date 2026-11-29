@@ -4,6 +4,7 @@ signal energy_changed(current_energy: float)
 
 @export var max_energy: float = 100.0
 @export_range(0.0, 2.0, 0.01) var passive_drain_per_day_ratio: float = 0.3
+var pdpdr_base : float = 0.3
 
 var energy: float = 100.0
 
@@ -37,10 +38,11 @@ func restore_energy(amount: float) -> void:
 	_set_energy(energy + amount)
 
 
-func increase_passive_drain(additional_daily_ratio: float) -> void:
-	if additional_daily_ratio <= 0.0:
-		return
+func change_passive_drain(additional_daily_ratio: float) -> void:
 	passive_drain_per_day_ratio += additional_daily_ratio
+	
+func set_passive_drain_to_default() -> void:
+	passive_drain_per_day_ratio = pdpdr_base
 
 
 func _set_energy(value: float) -> void:
