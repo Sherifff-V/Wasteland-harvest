@@ -26,6 +26,7 @@
 [ext_resource type="PackedScene" uid="uid://dq0ygdxje4js5" path="res://scenes/crop.tscn" id="14_jkv2x"]
 [ext_resource type="Script" uid="uid://ckevbdcpdemh3" path="res://scripts/ui/HarvestPrompt.gd" id="17_muem4"]
 [ext_resource type="Script" uid="uid://dtldiom4kfncw" path="res://scripts/systems/HP_Script.gd" id="18_2wyq8"]
+[ext_resource type="Script" uid="uid://cwgrmsvlpg511" path="res://scripts/systems/EnergyScript.gd" id="18_energy"]
 [ext_resource type="Script" uid="uid://de1v3xebefjbb" path="res://scripts/enemy/EnemySpawner.gd" id="20_2f3dj"]
 [ext_resource type="Script" uid="uid://cnapctgtndvlw" path="res://scripts/systems/GridPathfinder.gd" id="20_2wyq8"]
 [ext_resource type="PackedScene" uid="uid://ma1bhhjkf126" path="res://scenes/enemy.tscn" id="21_fv21b"]
@@ -621,6 +622,9 @@ inv_comp = NodePath("../InventoryComponent")
 [node name="HealthSystem" type="Node" parent="World/Entities/Player" unique_id=921552606 node_paths=PackedStringArray("sprite")]
 script = ExtResource("18_2wyq8")
 sprite = NodePath("../Дед")
+
+[node name="EnergySystem" type="Node" parent="World/Entities/Player"]
+script = ExtResource("18_energy")
 
 [node name="ShootingComponent" type="Node" parent="World/Entities/Player" unique_id=1421861856]
 script = ExtResource("26_5he1u")
@@ -1312,9 +1316,9 @@ stretch_mode = 5
 
 [node name="HealthContainer" type="PanelContainer" parent="UI" unique_id=281249758]
 offset_left = 15.0
-offset_top = 14.0
+offset_top = 50.0
 offset_right = 189.0
-offset_bottom = 45.0
+offset_bottom = 81.0
 
 [node name="HealthLabel" type="Label" parent="UI/HealthContainer" unique_id=2006783149]
 layout_mode = 2
@@ -1334,5 +1338,19 @@ grow_vertical = 0
 size_flags_vertical = 8
 theme_override_constants/separation = 6
 script = ExtResource("39_c6pm6")
+
+[node name="EnergyContainer" type="PanelContainer" parent="UI" unique_id=275180276]
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 261.0
+offset_bottom = 46.0
+
+[node name="EnergyLabel" type="Label" parent="UI/EnergyContainer" unique_id=1306235319]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 24
+text = "Energy: 100/100"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Ambient" type="CanvasModulate" parent="." unique_id=853558524]

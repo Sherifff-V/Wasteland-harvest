@@ -8,6 +8,7 @@ class_name Player extends CharacterBody2D
 
 #хп
 @onready var hp_sys = $HealthSystem
+@onready var energy_sys: EnergySystem = $EnergySystem
 
 func _ready() -> void:
 	input_component.debug_checkinventorysig.connect(checkInventory)
@@ -15,6 +16,8 @@ func _ready() -> void:
 	#хп
 	hp_sys.hp_changed.connect(_on_hp_changed)
 	ui_comp.update_hp_lab(hp_sys.hp, hp_sys.maxhp)
+	energy_sys.energy_changed.connect(_on_energy_changed)
+	ui_comp.update_energy_label(energy_sys.energy, energy_sys.max_energy)
 	
 	
 func checkInventory() -> void: # debug only
@@ -30,6 +33,9 @@ func take_damage(amount: int) -> void:
 
 func _on_hp_changed(new_hp: int) -> void:
 	ui_comp.update_hp_lab(new_hp, hp_sys.maxhp)
+
+func _on_energy_changed(current_energy: float) -> void:
+	ui_comp.update_energy_label(current_energy, energy_sys.max_energy)
 
 func collect(item_id: StringName, amount: int) -> int:
 	var item: ItemData = ItemDatabase.create_item(item_id)

@@ -1,0 +1,45 @@
+class_name EnergySystem extends Node
+
+signal energy_changed(current_energy: float)
+
+@export var max_energy: float = 100.0
+@export_range(0.0, 2.0, 0.01) var passive_drain_per_day_ratio: float = 0.3
+
+var energy: float = 100.0
+
+@onready var health_system: HealthSystem = get_parent().get_node_or_null("HealthSystem") as HealthSystem
+
+func _ready() -> void:
+	max_energy = maxf(max_energy, 0.0)
+	energy = max_energy
+	energy_changed.emit(energy)
+
+
+func _process(delta: float) -> void:
+	if GameClock.isPaused or GameClock.time_length <= 0.0:
+		return
+
+	var drain_per_second: float = max_energy * passive_drain_per_day_ratio / GameClock.time_length
+	_set_energy(energy - drain_per_second * delta)
+
+
+func consume_energy(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	_set_energy(energy - amount)
+
+
+func increase_passive_drain(additional_daily_ratio: float) -> void:
+	if additional_daily_ratio <= 0.0:
+		return
+	passive_drain_per_day_ratio += additional_daily_ratio
+
+
+func _set_energy(value: float) -> void:
+	var new_energy := clampf(value, 0.0, max_energy)
+	if is_equal_approx(new_energy, energy):
+		return
+	energy = new_energy
+	energy_changed.emit(energy)
+	if energy <= 0.0 and health_system != null:
+		health_system.take_damage(health_system.maxhp)
