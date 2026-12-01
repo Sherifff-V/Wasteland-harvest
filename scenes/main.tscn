@@ -34,11 +34,13 @@
 [ext_resource type="Resource" uid="uid://bjrjuwxgkvnsy" path="res://data/enemies/Zombie.tres" id="23_fv21b"]
 [ext_resource type="Script" uid="uid://cib5n2o2gffi4" path="res://scripts/ui/InventorySlot_UI.gd" id="23_pm3ni"]
 [ext_resource type="Texture2D" uid="uid://bpsl2xywmu2d5" path="res://sprites/slot_active.png" id="24_og1vs"]
+[ext_resource type="PackedScene" uid="uid://b52giq7vgx5hy" path="res://scenes/npc.tscn" id="25_5poiv"]
 [ext_resource type="FontFile" uid="uid://cd6qem26iwgdh" path="res://data/fonts/Silkscreen-Bold.ttf" id="25_og1vs"]
 [ext_resource type="FontFile" uid="uid://ik1waoi1obal" path="res://data/fonts/Silkscreen-Regular.ttf" id="25_vxglm"]
 [ext_resource type="Script" uid="uid://dhapsyuloh37q" path="res://scripts/player/ShootingComponent.gd" id="26_5he1u"]
 [ext_resource type="Script" uid="uid://db0l7c8n576pj" path="res://scripts/systems/MapBounds.gd" id="33_5he1u"]
 [ext_resource type="Script" uid="uid://bi1jrtk66uy8x" path="res://scripts/ui/MessageLog.gd" id="39_c6pm6"]
+[ext_resource type="Script" uid="uid://bq53lmm8ehexp" path="res://scripts/npc/NpcDialog.gd" id="40_5he1u"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
 texture = ExtResource("1_choun")
@@ -582,7 +584,7 @@ shape = SubResource("RectangleShape2D_muem4")
 
 [node name="Camera2D" type="Camera2D" parent="World/Entities/Player" unique_id=1751704670]
 position = Vector2(0, 4)
-zoom = Vector2(1.5, 1.5)
+zoom = Vector2(3, 3)
 
 [node name="Дед" type="Sprite2D" parent="World/Entities/Player" unique_id=588398627]
 texture_filter = 3
@@ -630,6 +632,11 @@ y_sort_enabled = true
 
 [node name="Enemies" type="Node2D" parent="World/Entities" unique_id=827090988]
 y_sort_enabled = true
+
+[node name="Npcs" type="Node2D" parent="World/Entities" unique_id=2000506005]
+
+[node name="Npc" parent="World/Entities/Npcs" unique_id=568314697 instance=ExtResource("25_5poiv")]
+position = Vector2(1034, 726)
 
 [node name="Systems" type="Node" parent="." unique_id=442766632]
 
@@ -684,17 +691,14 @@ horizontal_alignment = 1
 uppercase = true
 
 [node name="InventoryContainer" type="PanelContainer" parent="UI" unique_id=1796511105]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -270.0
-offset_top = 212.0
-offset_right = 270.0
-offset_bottom = 284.0
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -124.0
+offset_bottom = -60.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
 theme_override_styles/panel = SubResource("StyleBoxFlat_atnei")
 
 [node name="CenterContainer" type="CenterContainer" parent="UI/InventoryContainer" unique_id=223625039]
@@ -1334,5 +1338,10 @@ grow_vertical = 0
 size_flags_vertical = 8
 theme_override_constants/separation = 6
 script = ExtResource("39_c6pm6")
+
+[node name="NpcDialog" type="PanelContainer" parent="UI" unique_id=483738291]
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("40_5he1u")
 
 [node name="Ambient" type="CanvasModulate" parent="." unique_id=853558524]
