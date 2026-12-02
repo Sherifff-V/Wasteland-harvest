@@ -10,6 +10,8 @@ var _greeting := Label.new()
 var _menu := HBoxContainer.new()
 var _page := VBoxContainer.new()
 
+const pixel_font = preload("res://data/fonts/PixelifySans-VariableFont_wght.ttf")
+
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	add_to_group("npc_dialog")
@@ -30,6 +32,7 @@ func _ready() -> void:
 	var close_btn := Button.new()
 	close_btn.text = "Close"
 	close_btn.size_flags_vertical = Control.SIZE_SHRINK_END | Control.SIZE_EXPAND
+	close_btn.add_theme_font_override("font", pixel_font)
 	close_btn.pressed.connect(close)
 	box.add_child(close_btn)
 	hide()
@@ -38,12 +41,15 @@ func open(npc: Npc, player: Node) -> void:
 	_npc = npc
 	_player = player
 	_title.text = npc.data.display_name
+	_title.add_theme_font_override("font", pixel_font)
 	_greeting.text = npc.data.greeting
+	_greeting.add_theme_font_override("font", pixel_font)
 	_clear(_menu)
 	_clear(_page)
 	for behavior in npc.data.behaviors:
 		var b := Button.new()
 		b.text = behavior.label
+		b.add_theme_font_override("font", pixel_font)
 		b.pressed.connect(_open_behavior.bind(behavior))
 		_menu.add_child(b)
 	show()

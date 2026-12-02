@@ -634,6 +634,7 @@ y_sort_enabled = true
 y_sort_enabled = true
 
 [node name="Npcs" type="Node2D" parent="World/Entities" unique_id=2000506005]
+y_sort_enabled = true
 
 [node name="Npc" parent="World/Entities/Npcs" unique_id=568314697 instance=ExtResource("25_5poiv")]
 position = Vector2(1034, 726)

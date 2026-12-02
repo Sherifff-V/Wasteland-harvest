@@ -4,7 +4,7 @@ class_name TradeOffer extends Resource
 @export var reward: Array[ItemAmount] = []
 
 func describe() -> String:
-	return "%s  ->  %s" % [_join(cost), _join(reward)]
+	return "%s  -  %s" % [_join(cost), _join(reward)]
 
 func _join(list: Array[ItemAmount]) -> String:
 	var parts := PackedStringArray()
@@ -34,7 +34,7 @@ func execute(inv: Inventory) -> bool:
 			for a in added: # no room: take the rewards back
 				if a[1] > 0:
 					inv.remove(a[0].item, a[1])
-			for c in cost: # .nd return the payment
+			for c in cost: # return the payment
 				inv.add(c.item, c.amount)
 			return false
 	return true

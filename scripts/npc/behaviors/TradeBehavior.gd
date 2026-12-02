@@ -2,6 +2,8 @@ class_name TradeBehavior extends NpcBehavior
 
 @export var offers: Array[TradeOffer] = []
 
+const pixel_font = preload("res://data/fonts/PixelifySans-VariableFont_wght.ttf")
+
 func _init() -> void:
 	label = "Trade"
 
@@ -16,9 +18,11 @@ func _fill(page: VBoxContainer, inv: Inventory) -> void:
 		var row := HBoxContainer.new()
 		var text := Label.new()
 		text.text = offer.describe()
+		text.add_theme_font_override("font", pixel_font)
 		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		var btn := Button.new()
 		btn.text = "Trade"
+		btn.add_theme_font_override("font", pixel_font)
 		btn.disabled = not offer.can_afford(inv) # cant afford
 		btn.pressed.connect(_on_trade.bind(offer, page, inv))
 		row.add_child(text)
