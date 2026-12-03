@@ -26,10 +26,13 @@ func _process(delta: float) -> void:
 	_set_energy(energy - drain_per_second * delta)
 
 
-func consume_energy(amount: float) -> void:
-	if amount <= 0.0:
-		return
+func consume_energy(amount: float) -> bool:
+	if amount <= 0.0 or amount > energy:
+		return false
+	if health_system != null and health_system.isDead:
+		return false
 	_set_energy(energy - amount)
+	return true
 
 
 func restore_energy(amount: float) -> void:

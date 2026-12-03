@@ -5,6 +5,10 @@ class_name PlantComponent extends Node
 @export var farm: Farm
 @export var inventory_comp: InventoryComponent
 
+@onready var energy_system = get_parent().get_node("EnergySystem") #потребление энергии
+
+const energy_consume := 1.0
+
 func _ready() -> void:
 	selector.cell_selected.connect(interact)
 
@@ -19,7 +23,7 @@ func interact(cell: Vector2i, item: ItemData) -> void:
 		if farm.has_crop(cell):
 			var crop := farm.get_harvestable(cell)
 			
-			if crop and inv.can_add(crop.harvest_item, crop.harvest_amount):
+			if crop and inv.can_add(crop.harvest_item, crop.harvest_amount) and energy_system.consume_energy(energy_consume):
 				farm.harvest(cell)
 				if crop.current_stage <= crop.harvest_stage - 1:
 					ItemPickup.spawn(get_tree(), crop.harvest_item.id, crop.harvest_amount, selector.cell_to_world(cell))
@@ -29,10 +33,12 @@ func interact(cell: Vector2i, item: ItemData) -> void:
 
 	
 	elif item.id == "hoe":
-		if not farm.can_plant(cell):
-			farm.dig_dirt(cell)
+		if not farm.can_plant(cell) and farm.can_dig(cell):
+			if energy_system.consume_energy(energy_consume):
+				farm.dig_dirt(cell)
 	
 	else:
-		if item != null and item.id == "cucumber_seed" and farm.plant(cell, item.crop):
-			inventory_comp.inventory.remove(item, 1)
-			Messages.post("-%d %s" % [1, item.display_name])
+		if item != null and item.id == "cucumber_seed" and farm.can_plant(cell):
+			if energy_system.consume_energy(energy_consume) and farm.plant(cell, item.crop):
+				inventory_comp.inventory.remove(item, 1)
+				Messages.post("-%d %s" % [1, item.display_name])

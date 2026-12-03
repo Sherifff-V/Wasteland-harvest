@@ -5,7 +5,6 @@ class_name EnemySpawner extends Node
 @export var enemies_root: Node2D
 @export var player: Node2D
 @export var max_alive := 6
-@export var spawn_distance := 350.0
 @export var interval := 4.0
 @export var bounds: MapBounds
 @export var pathfinder: GridPathfinder

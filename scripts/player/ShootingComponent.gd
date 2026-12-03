@@ -4,8 +4,11 @@ extends Node
 @onready var player: CharacterBody2D = get_parent()
 @onready var input: InputComponent = player.get_node("InputComponent")
 @onready var inventory_comp: InventoryComponent = player.get_node("InventoryComponent")
+@onready var energy_system = player.get_node("EnergySystem")
 
 @export var muzzle: Marker2D  
+
+const energy_consume := 0.1
 
 var _weapon: WeaponData = null
 var _cooldown_left := 0.0
@@ -56,10 +59,15 @@ func _try_shoot(aim_pos: Vector2) -> void:
 	if ammo == null:
 		return
 
-
-	if not inventory_comp.inventory.remove(ammo, 1):
-		print("Нет патронов")   
+	if inventory_comp.inventory.count(ammo) < 1:
+		print("Нет патронов")
 		_cooldown_left = 0.35
+		return
+
+	if not energy_system.consume_energy(energy_consume):
+		return
+	if not inventory_comp.inventory.remove(ammo, 1):
+		energy_system.restore_energy(energy_consume)
 		return
 
 	_cooldown_left = _weapon.cooldown

@@ -6,6 +6,7 @@ signal day_passed(day: int)
 var environment_gradient: Gradient = preload("res://data/day_night_gradient.tres")
 var light_modifier: CanvasModulate = null
 
+
 const DAY_LENGTH := 30.0; # in seconds real_yaza- изменил с 15.0 до 30.0
 const NIGHT_LENGTH := 30.0; # in seconds real_yaza- изменил с 15.0 до 30.0
 
