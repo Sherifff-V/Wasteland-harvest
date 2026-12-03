@@ -54,7 +54,7 @@ metadata/_custom_type_script = "uid://c4ewpdsoxyixl"
 [resource]
 script = ExtResource("1_hewy6")
 id = &"trader1"
-display_name = "Trader"
+display_name = "John Wasteland"
 texture = ExtResource("8_ufsow")
 greeting = "hi"
 behaviors = Array[ExtResource("1_q12ps")]([SubResource("Resource_5he1u")])
