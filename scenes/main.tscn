@@ -582,7 +582,7 @@ shape = SubResource("RectangleShape2D_muem4")
 
 [node name="Camera2D" type="Camera2D" parent="World/Entities/Player" unique_id=1751704670]
 position = Vector2(0, 4)
-zoom = Vector2(2, 2)
+zoom = Vector2(1.5, 1.5)
 
 [node name="Дед" type="Sprite2D" parent="World/Entities/Player" unique_id=588398627]
 texture_filter = 3
