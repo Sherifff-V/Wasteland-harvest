@@ -55,6 +55,7 @@
 [ext_resource type="Texture2D" uid="uid://lswy2yfwyw2o" path="res://UI/vitals/energyBar.png" id="45_energy_fill"]
 [ext_resource type="Texture2D" uid="uid://vxalkpdl05xq" path="res://UI/vitals/hunger.png" id="46_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://ccs1e1r0hfylx" path="res://UI/vitals/hungerBar.png" id="47_hunger_fill"]
+[ext_resource type="Script" uid="uid://boe61yak7d63v" path="res://scripts/systems/SleepSystem.gd" id="48_sleep"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
 texture = ExtResource("1_choun")
@@ -542,6 +543,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muem4"]
 size = Vector2(18, 8)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_bed"]
+radius = 64.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icqri"]
 bg_color = Color(0, 0, 0, 0.15686275)
 
@@ -665,6 +669,12 @@ script = ExtResource("18_energy")
 [node name="HungerSystem" type="Node" parent="World/Entities/Player" unique_id=1178908732]
 script = ExtResource("18_hunger")
 
+[node name="SleepSystem" type="Node" parent="World/Entities/Player" unique_id=253278795 node_paths=PackedStringArray("bed", "sleep_prompt", "sleep_fade")]
+script = ExtResource("48_sleep")
+bed = NodePath("../../Bed")
+sleep_prompt = NodePath("../../../../UI/SleepPrompt")
+sleep_fade = NodePath("../../../../UI/SleepFade")
+
 [node name="ShootingComponent" type="Node" parent="World/Entities/Player" unique_id=1421861856]
 script = ExtResource("26_5he1u")
 
@@ -676,6 +686,26 @@ right_hand = NodePath("../HandRight")
 
 [node name="Crops" type="Node2D" parent="World/Entities" unique_id=720615601]
 y_sort_enabled = true
+
+[node name="Bed" type="Area2D" parent="World/Entities" unique_id=983669851]
+position = Vector2(1170, 716)
+collision_layer = 0
+collision_mask = 2
+
+[node name="BedBase" type="Polygon2D" parent="World/Entities/Bed" unique_id=915198077]
+color = Color(0.31, 0.23, 0.18, 1)
+polygon = PackedVector2Array(-36, -20, 36, -20, 36, 20, -36, 20)
+
+[node name="Mattress" type="Polygon2D" parent="World/Entities/Bed" unique_id=953964559]
+color = Color(0.67, 0.62, 0.48, 1)
+polygon = PackedVector2Array(-32, -25, 32, -25, 32, 10, -32, 10)
+
+[node name="Pillow" type="Polygon2D" parent="World/Entities/Bed" unique_id=500846812]
+color = Color(0.83, 0.79, 0.66, 1)
+polygon = PackedVector2Array(-27, -21, -12, -21, -12, -12, -27, -12)
+
+[node name="InteractionArea" type="CollisionShape2D" parent="World/Entities/Bed" unique_id=1839038866]
+shape = SubResource("CircleShape2D_bed")
 
 [node name="Enemies" type="Node2D" parent="World/Entities" unique_id=827090988]
 y_sort_enabled = true
@@ -1541,6 +1571,32 @@ theme_override_font_sizes/font_size = 24
 text = "Eat ( LMB )"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="SleepPrompt" type="PanelContainer" parent="UI" unique_id=505763589]
+visible = false
+offset_left = 876.0
+offset_top = 876.0
+offset_right = 1055.0
+offset_bottom = 907.0
+
+[node name="SleepLabel" type="Label" parent="UI/SleepPrompt" unique_id=504424335]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 24
+text = "Sleep ( F )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SleepFade" type="ColorRect" parent="UI" unique_id=2127556286]
+visible = false
+z_index = 100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="NpcDialog" type="PanelContainer" parent="UI" unique_id=483738291]
 offset_right = 40.0

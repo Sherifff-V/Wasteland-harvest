@@ -10,6 +10,7 @@ class_name Player extends CharacterBody2D
 @onready var hp_sys = $HealthSystem
 @onready var energy_sys: EnergySystem = $EnergySystem
 @onready var hunger_sys = $HungerSystem
+@onready var sleep_sys: SleepSystem = $SleepSystem
 
 func _ready() -> void:
 	input_component.debug_checkinventorysig.connect(checkInventory)
@@ -54,9 +55,12 @@ func collect(item_id: StringName, amount: int) -> int:
 		Messages.post("Inventory full", Color.ORANGE_RED, 2.0)
 	return left
 
+func disable_movement() -> void:
+	velocity = Vector2.ZERO
+
 func _physics_process(delta: float) -> void:
-	if hp_sys.isDead: #прекращение движения при смерти
-		velocity = Vector2.ZERO
+	if hp_sys.isDead or sleep_sys.is_sleeping: #прекращение движения при смерти или во сне
+		disable_movement()
 		return
 	movement_component.move(self, input_component.move_direction, delta)
 	

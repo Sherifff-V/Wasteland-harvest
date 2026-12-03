@@ -18,6 +18,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if GameClock.isPaused or GameClock.time_length <= 0.0:
 		return
+	var sleep_system := get_parent().get_node_or_null("SleepSystem") as SleepSystem
+	if sleep_system != null and sleep_system.is_sleeping:
+		return
 	if health_system != null and health_system.isDead:
 		return
 
@@ -31,11 +34,15 @@ func satisfy_hunger(amount: float) -> void:
 	_set_hunger(hunger + amount)
 
 
+func consume_hunger(amount: float) -> void:
+	if amount <= 0.0 or (health_system != null and health_system.isDead):
+		return
+	_set_hunger(hunger - amount)
+
+
 func _set_hunger(value: float) -> void:
 	var new_hunger := clampf(value, 0.0, max_hunger)
-	if is_equal_approx(new_hunger, hunger):
+	if new_hunger == hunger:
 		return
 	hunger = new_hunger
 	hunger_changed.emit(hunger)
-	if hunger <= 0.0 and health_system != null:
-		health_system.take_damage(health_system.maxhp)

@@ -9,6 +9,7 @@ var pdpdr_base : float = 0.3
 var energy: float = 100.0
 
 @onready var health_system: HealthSystem = get_parent().get_node_or_null("HealthSystem") as HealthSystem
+@onready var hunger_system: HungerSystem = get_parent().get_node_or_null("HungerSystem") as HungerSystem
 
 func _ready() -> void:
 	max_energy = maxf(max_energy, 0.0)
@@ -19,7 +20,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if GameClock.isPaused or GameClock.time_length <= 0.0:
 		return
+	var sleep_system := get_parent().get_node_or_null("SleepSystem") as SleepSystem
+	if sleep_system != null and sleep_system.is_sleeping:
+		return
 	if health_system != null and health_system.isDead:
+		return
+	if hunger_system == null or hunger_system.hunger > 0.0:
 		return
 
 	var drain_per_second: float = max_energy * passive_drain_per_day_ratio / GameClock.time_length
@@ -50,7 +56,7 @@ func set_passive_drain_to_default() -> void:
 
 func _set_energy(value: float) -> void:
 	var new_energy := clampf(value, 0.0, max_energy)
-	if is_equal_approx(new_energy, energy):
+	if new_energy == energy:
 		return
 	energy = new_energy
 	energy_changed.emit(energy)

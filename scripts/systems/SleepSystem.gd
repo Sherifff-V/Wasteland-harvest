@@ -1,0 +1,126 @@
+class_name SleepSystem extends Node
+
+@export var bed: Area2D
+@export var sleep_prompt: Control
+@export var sleep_fade: ColorRect
+@export_range(0.1, 50.0, 0.1) var hunger_to_energy_per_second: float = 10.0
+
+const SLEEP_END_EPSILON := 0.05
+
+@onready var player: CharacterBody2D = get_parent() as CharacterBody2D
+@onready var input_component: InputComponent = player.get_node("InputComponent") as InputComponent
+@onready var hunger_system: HungerSystem = player.get_node("HungerSystem") as HungerSystem
+@onready var energy_system: EnergySystem = player.get_node("EnergySystem") as EnergySystem
+@onready var health_system: HealthSystem = player.get_node("HealthSystem") as HealthSystem
+
+var _near_bed := false
+var is_sleeping := false
+var _fade_target := 0.0
+
+
+func _ready() -> void:
+	if bed == null or sleep_prompt == null or sleep_fade == null:
+		push_error("SleepSystem: назначь Bed, SleepPrompt и SleepFade в сцене.")
+		set_process(false)
+		return
+
+	sleep_prompt.hide()
+	sleep_fade.color = Color.BLACK
+	sleep_fade.modulate.a = 0.0
+	sleep_fade.hide()
+
+	bed.body_entered.connect(_on_bed_body_entered)
+	bed.body_exited.connect(_on_bed_body_exited)
+	input_component.interact_pressed.connect(try_sleep)
+	_refresh_bed_presence.call_deferred()
+
+
+func _input(_event: InputEvent) -> void:
+	if is_sleeping:
+		get_viewport().set_input_as_handled()
+
+
+func _process(delta: float) -> void:
+	_update_fade(delta)
+	if not is_sleeping:
+		return
+
+	if health_system.isDead:
+		_wake_up()
+		return
+
+	var hunger_remaining: float = maxf(hunger_system.hunger, 0.0)
+	var energy_missing: float = maxf(energy_system.max_energy - energy_system.energy, 0.0)
+	if hunger_remaining <= SLEEP_END_EPSILON:
+		hunger_system.consume_hunger(hunger_remaining)
+		_wake_up()
+		return
+	if energy_missing <= SLEEP_END_EPSILON:
+		energy_system.restore_energy(energy_missing)
+		_wake_up()
+		return
+
+	var converted: float = minf(
+		hunger_to_energy_per_second * delta,
+		minf(hunger_remaining, energy_missing)
+	)
+	if converted > 0.0:
+		hunger_system.consume_hunger(converted)
+		energy_system.restore_energy(converted)
+
+	if hunger_system.hunger <= SLEEP_END_EPSILON:
+		hunger_system.consume_hunger(hunger_system.hunger)
+		_wake_up()
+	elif energy_system.energy >= energy_system.max_energy - SLEEP_END_EPSILON:
+		energy_system.restore_energy(energy_system.max_energy - energy_system.energy)
+		_wake_up()
+
+
+func try_sleep() -> void:
+	if not _near_bed or is_sleeping or health_system.isDead:
+		return
+	if hunger_system.hunger <= 0.0 or energy_system.energy >= energy_system.max_energy:
+		return
+
+	is_sleeping = true
+	sleep_prompt.hide()
+	_fade_target = 1.0
+	sleep_fade.show()
+
+
+func _wake_up() -> void:
+	is_sleeping = false
+	_fade_target = 0.0
+	if _near_bed and not health_system.isDead:
+		sleep_prompt.show()
+
+
+func _update_fade(delta: float) -> void:
+	if not sleep_fade.visible:
+		return
+	sleep_fade.modulate.a = move_toward(sleep_fade.modulate.a, _fade_target, delta)
+	if is_zero_approx(sleep_fade.modulate.a) and is_zero_approx(_fade_target):
+		sleep_fade.hide()
+
+
+func _on_bed_body_entered(body: Node2D) -> void:
+	if body != player:
+		return
+	_near_bed = true
+	if not is_sleeping and not health_system.isDead:
+		sleep_prompt.show()
+
+
+func _on_bed_body_exited(body: Node2D) -> void:
+	if body != player:
+		return
+	_near_bed = false
+	sleep_prompt.hide()
+
+
+func _refresh_bed_presence() -> void:
+	if not is_instance_valid(bed) or not is_instance_valid(player):
+		return
+	_near_bed = bed.get_overlapping_bodies().has(player)
+	if _near_bed and not is_sleeping and not health_system.isDead:
+		sleep_prompt.show()
