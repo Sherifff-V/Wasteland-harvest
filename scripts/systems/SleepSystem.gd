@@ -4,8 +4,9 @@ class_name SleepSystem extends Node
 @export var sleep_prompt: Control
 @export var sleep_fade: ColorRect
 @export_range(0.1, 50.0, 0.1) var hunger_to_energy_per_second: float = 10.0
+@export_range(1.0, 20.0, 1.0) var sleep_time_multiplier: float = 5.0
 
-const SLEEP_END_EPSILON := 0.05
+const eps := 0.05
 
 @onready var player: CharacterBody2D = get_parent() as CharacterBody2D
 @onready var input_component: InputComponent = player.get_node("InputComponent") as InputComponent
@@ -16,6 +17,7 @@ const SLEEP_END_EPSILON := 0.05
 var _near_bed := false
 var is_sleeping := false
 var _fade_target := 0.0
+var _previous_time_scale := 1.0
 
 
 func _ready() -> void:
@@ -51,11 +53,11 @@ func _process(delta: float) -> void:
 
 	var hunger_remaining: float = maxf(hunger_system.hunger, 0.0)
 	var energy_missing: float = maxf(energy_system.max_energy - energy_system.energy, 0.0)
-	if hunger_remaining <= SLEEP_END_EPSILON:
+	if hunger_remaining <= eps:
 		hunger_system.consume_hunger(hunger_remaining)
 		_wake_up()
 		return
-	if energy_missing <= SLEEP_END_EPSILON:
+	if energy_missing <= eps:
 		energy_system.restore_energy(energy_missing)
 		_wake_up()
 		return
@@ -68,10 +70,10 @@ func _process(delta: float) -> void:
 		hunger_system.consume_hunger(converted)
 		energy_system.restore_energy(converted)
 
-	if hunger_system.hunger <= SLEEP_END_EPSILON:
+	if hunger_system.hunger <= eps:
 		hunger_system.consume_hunger(hunger_system.hunger)
 		_wake_up()
-	elif energy_system.energy >= energy_system.max_energy - SLEEP_END_EPSILON:
+	elif energy_system.energy >= energy_system.max_energy - eps:
 		energy_system.restore_energy(energy_system.max_energy - energy_system.energy)
 		_wake_up()
 
@@ -83,6 +85,8 @@ func try_sleep() -> void:
 		return
 
 	is_sleeping = true
+	_previous_time_scale = GameClock.time_scale
+	GameClock.time_scale = sleep_time_multiplier
 	sleep_prompt.hide()
 	_fade_target = 1.0
 	sleep_fade.show()
@@ -90,6 +94,7 @@ func try_sleep() -> void:
 
 func _wake_up() -> void:
 	is_sleeping = false
+	GameClock.time_scale = _previous_time_scale
 	_fade_target = 0.0
 	if _near_bed and not health_system.isDead:
 		sleep_prompt.show()

@@ -14,11 +14,12 @@ var day_count := 1;
 var time_length = DAY_LENGTH + NIGHT_LENGTH;
 var global_time = 0.2;
 var isPaused := false;
+var time_scale := 1.0
 
 func _process(delta: float) -> void:
 	if isPaused: return
 	
-	global_time += delta;
+	global_time += delta * time_scale
 	
 	if not light_modifier:
 		var current_scene = get_tree().current_scene
@@ -31,8 +32,8 @@ func _process(delta: float) -> void:
 		light_modifier.color = environment_gradient.sample(time_percent)
 	
 	
-	if global_time > time_length:
-		global_time = 0;
+	while global_time >= time_length:
+		global_time -= time_length
 		day_count += 1;
 		day_passed.emit(day_count);
 		
