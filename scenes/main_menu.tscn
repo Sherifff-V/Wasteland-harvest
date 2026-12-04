@@ -1,41 +1,46 @@
 [gd_scene format=3 uid="uid://cb1ey34x8gcam"]
 
-[ext_resource type="Script" uid="uid://cpikka17s67f6" path="res://scripts/main/MainMenu.gd" id="1_wu84c"]
+[ext_resource type="Script" uid="uid://eqvme5hf453v" path="res://scripts/main/MainMenu.gd" id="1_wu84c"]
 [ext_resource type="FontFile" uid="uid://cd6qem26iwgdh" path="res://data/fonts/Silkscreen-Bold.ttf" id="2_8ln24"]
-[ext_resource type="Texture2D" uid="uid://c4s5nscklvalx" path="res://sprites/logo_alt.png" id="3_8ln24"]
 [ext_resource type="FontFile" uid="uid://ik1waoi1obal" path="res://data/fonts/Silkscreen-Regular.ttf" id="3_rtw2f"]
-[ext_resource type="Texture2D" uid="uid://cna7fqn622mt" path="res://sprites/logo.png" id="4_rtw2f"]
-
-[sub_resource type="Gradient" id="Gradient_sky"]
-offsets = PackedFloat32Array(0, 0.6, 1)
-colors = PackedColorArray(0.2, 0.18, 0.38, 1, 0.36078432, 0.3254902, 0.6, 1, 0.8156863, 0.57254905, 0.5411765, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_sky"]
-gradient = SubResource("Gradient_sky")
-width = 8
-height = 24
-fill_to = Vector2(0, 1)
+[ext_resource type="Script" uid="uid://ca3kdbcmmm5gk" path="res://scripts/ui/FlowerField.gd" id="5_flowers"]
+[ext_resource type="Gradient" uid="uid://d1f1dspbmv1cb" path="res://data/day_night_gradient.tres" id="6_grad"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_normal"]
 content_margin_left = 24.0
 content_margin_top = 8.0
 content_margin_right = 24.0
 content_margin_bottom = 8.0
-bg_color = Color(0, 0, 0, 0.15686275)
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.35)
 
-[sub_resource type="StyleBoxFlat" id="StyleBox_pressed"]
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_pressed"]
+gradient = ExtResource("6_grad")
+width = 256
+height = 1
+
+[sub_resource type="StyleBoxTexture" id="StyleBox_pressed"]
 content_margin_left = 24.0
 content_margin_top = 8.0
 content_margin_right = 24.0
 content_margin_bottom = 8.0
-bg_color = Color(0, 0, 0, 0.45)
+texture = SubResource("GradientTexture2D_pressed")
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_hover"]
 content_margin_left = 24.0
 content_margin_top = 8.0
 content_margin_right = 24.0
 content_margin_bottom = 8.0
-bg_color = Color(0, 0, 0, 0.3)
+bg_color = Color(0.12, 0.12, 0.12, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.8)
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_focus"]
 draw_center = false
@@ -44,6 +49,22 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(1, 1, 1, 0.6)
+
+[sub_resource type="Theme" id="Theme_panel"]
+default_font = ExtResource("3_rtw2f")
+default_font_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBox_panel"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.8)
 
 [node name="MainMenu" type="Control" unique_id=1985756031]
 layout_mode = 3
@@ -54,22 +75,23 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wu84c")
 
-[node name="Sky" type="TextureRect" parent="." unique_id=1864122499]
+[node name="Flowers" type="Control" parent="." unique_id=1864122499]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_sky")
-expand_mode = 1
+mouse_filter = 2
+script = ExtResource("5_flowers")
 
 [node name="Title" type="Label" parent="." unique_id=360526061]
-layout_mode = 0
-offset_left = 153.0
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
 offset_top = 161.0
-offset_right = 951.0
 offset_bottom = 233.0
+grow_horizontal = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 12
@@ -78,48 +100,6 @@ theme_override_font_sizes/font_size = 56
 text = "Wasteland Harvest"
 horizontal_alignment = 1
 uppercase = true
-
-[node name="logo_alt" type="TextureRect" parent="." unique_id=1679621829]
-custom_minimum_size = Vector2(-1, -1)
-layout_mode = 0
-offset_left = 977.0
-offset_top = 151.0
-offset_right = 1088.0
-offset_bottom = 259.0
-texture = ExtResource("3_8ln24")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="logo" type="TextureRect" parent="." unique_id=1687636843]
-custom_minimum_size = Vector2(-1, -1)
-layout_mode = 0
-offset_left = 972.0
-offset_top = 148.0
-offset_right = 1083.0
-offset_bottom = 256.0
-texture = ExtResource("4_rtw2f")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="Ground" type="ColorRect" parent="." unique_id=1207650432]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -85.0
-grow_horizontal = 2
-grow_vertical = 0
-color = Color(0.29, 0.2, 0.15, 1)
-
-[node name="Grass" type="ColorRect" parent="Ground" unique_id=1093049748]
-layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = -6.0
-offset_bottom = 10.0
-grow_horizontal = 2
-color = Color(0.22745098, 0.62352943, 0.37254903, 1)
 
 [node name="Center" type="CenterContainer" parent="." unique_id=1526412991]
 custom_minimum_size = Vector2(10, 10)
@@ -146,38 +126,76 @@ horizontal_alignment = 1
 uppercase = true
 
 [node name="Buttons" type="VBoxContainer" parent="Center/VBox" unique_id=1140841531]
-custom_minimum_size = Vector2(240, 0)
+custom_minimum_size = Vector2(260, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-theme_override_constants/separation = 8
+theme_override_constants/separation = 10
 
 [node name="PlayButton" type="Button" parent="Center/VBox/Buttons" unique_id=2007193168]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.8, 0.3, 1)
-theme_override_colors/font_hover_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1, 0.08, 0.16, 1)
 theme_override_fonts/font = ExtResource("2_8ln24")
 theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBox_normal")
 theme_override_styles/pressed = SubResource("StyleBox_pressed")
 theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
 theme_override_styles/focus = SubResource("StyleBox_focus")
 text = "Play"
+
+[node name="SettingsButton" type="Button" parent="Center/VBox/Buttons" unique_id=87740547]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_fonts/font = ExtResource("3_rtw2f")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_normal")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "SETTINGS"
+
+[node name="ControlsButton" type="Button" parent="Center/VBox/Buttons" unique_id=873491251]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_fonts/font = ExtResource("3_rtw2f")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_normal")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "CONTROLS"
 
 [node name="QuitButton" type="Button" parent="Center/VBox/Buttons" unique_id=968934531]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 0.8)
 theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
-theme_override_colors/font_pressed_color = Color(1, 0.8, 0.3, 1)
-theme_override_colors/font_hover_color = Color(1, 0.9, 0.5, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1, 0.08, 0.16, 1)
 theme_override_fonts/font = ExtResource("3_rtw2f")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBox_normal")
 theme_override_styles/pressed = SubResource("StyleBox_pressed")
 theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
 theme_override_styles/focus = SubResource("StyleBox_focus")
 text = "QUIT"
 
@@ -197,6 +215,77 @@ grow_vertical = 0
 theme_override_colors/font_color = Color(1, 1, 1, 0.6)
 theme_override_fonts/font = ExtResource("3_rtw2f")
 theme_override_font_sizes/font_size = 16
-text = "v0.0067"
+text = "v0.00"
 horizontal_alignment = 2
 vertical_alignment = 2
+
+[node name="ControlsPanel" type="Control" parent="." unique_id=731938950]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_panel")
+
+[node name="Dim" type="ColorRect" parent="ControlsPanel" unique_id=1373825695]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.7)
+
+[node name="Center" type="CenterContainer" parent="ControlsPanel" unique_id=2099288830]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="ControlsPanel/Center" unique_id=983474774]
+custom_minimum_size = Vector2(520, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBox_panel")
+
+[node name="VBox" type="VBoxContainer" parent="ControlsPanel/Center/Panel" unique_id=1869671545]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Header" type="Label" parent="ControlsPanel/Center/Panel/VBox" unique_id=984390313]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("2_8ln24")
+theme_override_font_sizes/font_size = 32
+text = "CONTROLS"
+horizontal_alignment = 1
+
+[node name="ControlsList" type="GridContainer" parent="ControlsPanel/Center/Panel/VBox" unique_id=1228467809]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="BackButton" type="Button" parent="ControlsPanel/Center/Panel/VBox" unique_id=1902265828]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_colors/font_focus_color = Color(1, 1, 1, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.1, 0.08, 0.16, 1)
+theme_override_fonts/font = ExtResource("3_rtw2f")
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBox_normal")
+theme_override_styles/pressed = SubResource("StyleBox_pressed")
+theme_override_styles/hover = SubResource("StyleBox_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBox_pressed")
+theme_override_styles/focus = SubResource("StyleBox_focus")
+text = "BACK"
