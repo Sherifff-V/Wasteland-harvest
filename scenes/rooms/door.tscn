@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://b7pylh7h4wcnu"]
+
+[ext_resource type="Script" uid="uid://dlnrhdt3wcvyf" path="res://scripts/rooms/RoomDoor.gd" id="1_0ccpe"]
+[ext_resource type="FontFile" uid="uid://ik1waoi1obal" path="res://data/fonts/Silkscreen-Regular.ttf" id="1_sxth3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icqri"]
+radius = 35.0
+
+[node name="Door" type="Area2D" unique_id=1254252108]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_0ccpe")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1123020358]
+shape = SubResource("CircleShape2D_icqri")
+
+[node name="Hint" type="Label" parent="." unique_id=1477890344]
+z_index = 1
+offset_left = -41.0
+offset_top = -38.0
+offset_right = 41.0
+offset_bottom = -15.0
+theme_override_fonts/font = ExtResource("1_sxth3")
+text = "ENTER (F)"

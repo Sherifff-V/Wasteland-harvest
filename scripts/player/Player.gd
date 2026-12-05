@@ -56,7 +56,7 @@ func _give_starting_loadout() -> void:
 	var ammo := ItemDatabase.create_item(&"ammo_pistol")
 	var hoe := ItemDatabase.create_item(&"hoe")
 	var seed := ItemDatabase.create_item(&"cucumber_seed")
-	hp_sys.take_damage(1000)
+	
 	if pistol == null:
 		print("ОШИБКА: pistol.tres не загружен! Проверь id в файле.")
 		return

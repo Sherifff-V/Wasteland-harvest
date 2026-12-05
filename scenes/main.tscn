@@ -58,7 +58,9 @@
 [ext_resource type="Texture2D" uid="uid://b7be85lkrht04" path="res://sprites/fence/fence3.png" id="40_152kg"]
 [ext_resource type="Texture2D" uid="uid://di5id43acnmw0" path="res://sprites/fence/fence4.png" id="41_r4e17"]
 [ext_resource type="Script" uid="uid://b1bnu37fex4dn" path="res://scripts/world/FenceLayer.gd" id="42_augu2"]
-[ext_resource type="Texture2D" uid="uid://gr5cilkwea34" path="res://sprites/home.png" id="43_tm6hj"]
+[ext_resource type="Texture2D" uid="uid://gr5cilkwea34" path="res://sprites/home/home.png" id="43_kf5aa"]
+[ext_resource type="PackedScene" uid="uid://b7pylh7h4wcnu" path="res://scenes/rooms/door.tscn" id="44_e755i"]
+[ext_resource type="PackedScene" uid="uid://bc5d4ysvr5g10" path="res://scenes/rooms/house.tscn" id="45_ro3en"]
 [ext_resource type="Script" uid="uid://dbcfw61kx120p" path="res://scripts/ui/DeathScreen.gd" id="60_kf5aa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
@@ -633,9 +635,6 @@ sources/11 = SubResource("TileSetAtlasSource_gdvew")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_icqri"]
 size = Vector2(364, 85)
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_icqri"]
-radius = 35.0
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_icqri"]
 bg_color = Color(0, 0, 0, 0.15686275)
 
@@ -781,18 +780,19 @@ y_sort_enabled = true
 
 [node name="Home" type="Sprite2D" parent="World/Entities/StaticBody2D" unique_id=1750356911]
 position = Vector2(805, 728)
-texture = ExtResource("43_tm6hj")
+texture = ExtResource("43_kf5aa")
 offset = Vector2(0, -125)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Entities/StaticBody2D" unique_id=1825417289]
 position = Vector2(805, 687.5)
 shape = SubResource("RectangleShape2D_icqri")
 
-[node name="Area2D" type="Area2D" parent="World/Entities/StaticBody2D" unique_id=22436590]
+[node name="Door" parent="World/Entities" unique_id=1254252108 node_paths=PackedStringArray("room") instance=ExtResource("44_e755i")]
 position = Vector2(805, 721)
+room = NodePath("../House")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Entities/StaticBody2D/Area2D" unique_id=1544535419]
-shape = SubResource("CircleShape2D_icqri")
+[node name="House" parent="World/Entities" unique_id=1160656494 instance=ExtResource("45_ro3en")]
+position = Vector2(-1000, 0)
 
 [node name="Systems" type="Node" parent="." unique_id=442766632]
 
