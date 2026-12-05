@@ -13,6 +13,7 @@ const eps := 0.05
 @onready var hunger_system: HungerSystem = player.get_node("HungerSystem") as HungerSystem
 @onready var energy_system: EnergySystem = player.get_node("EnergySystem") as EnergySystem
 @onready var health_system: HealthSystem = player.get_node("HealthSystem") as HealthSystem
+@onready var wave_system: WaveSystem = get_tree().current_scene.get_node("Systems/WaveSystem") as WaveSystem
 
 var _near_bed := false
 var is_sleeping := false
@@ -79,9 +80,22 @@ func _process(delta: float) -> void:
 
 
 func try_sleep() -> void:
-	if not _near_bed or is_sleeping or health_system.isDead:
+	if is_sleeping:
+		Messages.post("You're already sleeping", Color.ORANGE_RED, 1.0)
 		return
-	if hunger_system.hunger <= 0.0 or energy_system.energy >= energy_system.max_energy:
+	if health_system.isDead:
+		Messages.post("You're dead", Color.ORANGE_RED, 1.0)
+		return
+	if not _near_bed:
+		return
+	if hunger_system.hunger <= 0.0:
+		Messages.post("You're too hungry to sleep", Color.ORANGE_RED, 1.0)
+		return
+	if energy_system.energy >= energy_system.max_energy:
+		Messages.post("You're not tired", Color.ORANGE_RED, 1.0)
+		return
+	if wave_system.wave_active == true:
+		Messages.post("Cannot sleep while wave is active", Color.ORANGE_RED, 1.0)
 		return
 
 	is_sleeping = true
@@ -90,6 +104,13 @@ func try_sleep() -> void:
 	sleep_prompt.hide()
 	_fade_target = 1.0
 	sleep_fade.show()
+
+
+func wake_for_wave() -> void:
+	if not is_sleeping:
+		return
+	Messages.post("A monster wave has woken you up!", Color.ORANGE_RED, 1.0)
+	_wake_up()
 
 
 func _wake_up() -> void:

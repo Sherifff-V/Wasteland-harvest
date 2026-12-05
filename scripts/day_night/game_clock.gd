@@ -7,8 +7,8 @@ var environment_gradient: Gradient = preload("res://data/day_night_gradient.tres
 var light_modifier: CanvasModulate = null
 
 
-const DAY_LENGTH := 30.0; # in seconds real_yaza- изменил с 15.0 до 30.0
-const NIGHT_LENGTH := 30.0; # in seconds real_yaza- изменил с 15.0 до 30.0
+const DAY_LENGTH := 90.0; 
+const NIGHT_LENGTH := 90.0;
 
 var day_count := 1;
 var time_length = DAY_LENGTH + NIGHT_LENGTH;

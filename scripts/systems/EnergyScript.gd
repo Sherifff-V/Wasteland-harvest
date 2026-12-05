@@ -3,8 +3,8 @@ class_name EnergySystem extends Node
 signal energy_changed(current_energy: float)
 
 @export var max_energy: float = 100.0
-@export_range(0.0, 2.0, 0.01) var passive_drain_per_day_ratio: float = 0.3
-var pdpdr_base : float = 0.3
+@export_range(0.0, 2.0, 0.01) var passive_drain_per_day_ratio: float = 0.7
+var pdpdr_base : float = 0.7
 
 var energy: float = 100.0
 

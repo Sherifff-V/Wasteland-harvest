@@ -56,6 +56,7 @@
 [ext_resource type="Texture2D" uid="uid://vxalkpdl05xq" path="res://UI/vitals/hunger.png" id="46_hunger_icon"]
 [ext_resource type="Texture2D" uid="uid://ccs1e1r0hfylx" path="res://UI/vitals/hungerBar.png" id="47_hunger_fill"]
 [ext_resource type="Script" uid="uid://boe61yak7d63v" path="res://scripts/systems/SleepSystem.gd" id="48_sleep"]
+[ext_resource type="Script" uid="uid://pnjw50c7jpjh" path="res://scripts/systems/WaveSystem.gd" id="49_wave"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
 texture = ExtResource("1_choun")
@@ -543,6 +544,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_muem4"]
 size = Vector2(18, 8)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bed_solid"]
+size = Vector2(72, 45)
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_bed"]
 radius = 64.0
 
@@ -692,6 +696,13 @@ position = Vector2(1170, 716)
 collision_layer = 0
 collision_mask = 2
 
+[node name="SolidBody" type="StaticBody2D" parent="World/Entities/Bed" unique_id=2098739875]
+collision_mask = 7
+
+[node name="SolidCollision" type="CollisionShape2D" parent="World/Entities/Bed/SolidBody" unique_id=1227805697]
+position = Vector2(0, -2.5)
+shape = SubResource("RectangleShape2D_bed_solid")
+
 [node name="BedBase" type="Polygon2D" parent="World/Entities/Bed" unique_id=915198077]
 color = Color(0.31, 0.23, 0.18, 1)
 polygon = PackedVector2Array(-36, -20, 36, -20, 36, 20, -36, 20)
@@ -727,16 +738,17 @@ crops_root = NodePath("../../World/Entities/Crops")
 crop_scene = ExtResource("14_jkv2x")
 player = NodePath("../../World/Entities/Player")
 
-[node name="EnemySpawner" type="Node" parent="Systems" unique_id=1210842153 node_paths=PackedStringArray("enemies_root", "player", "bounds", "pathfinder")]
+[node name="EnemySpawner" type="Node" parent="Systems" unique_id=1210842153 node_paths=PackedStringArray("enemies_root", "bounds")]
 script = ExtResource("20_2f3dj")
 enemy_scene = ExtResource("21_fv21b")
 pool = Array[ExtResource("21_yq6so")]([ExtResource("23_fv21b")])
 enemies_root = NodePath("../../World/Entities/Enemies")
-player = NodePath("../../World/Entities/Player")
-max_alive = 10
-interval = 2.0
 bounds = NodePath("../MapBounds")
-pathfinder = NodePath("../Pathfinder")
+
+[node name="WaveSystem" type="Node" parent="Systems" unique_id=818461114 node_paths=PackedStringArray("enemy_spawner", "sleep_system")]
+script = ExtResource("49_wave")
+enemy_spawner = NodePath("../EnemySpawner")
+sleep_system = NodePath("../../World/Entities/Player/SleepSystem")
 
 [node name="Pathfinder" type="Node" parent="Systems" unique_id=1650740212 node_paths=PackedStringArray("ground", "obstacle_layers")]
 script = ExtResource("20_2wyq8")

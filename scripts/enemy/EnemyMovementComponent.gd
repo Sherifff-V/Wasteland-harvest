@@ -87,8 +87,6 @@ func get_direction(player: Node2D, delta: float) -> Vector2:
 # normal behaviour: chase the player or wander
 func _normal_step(player: Node2D, delta: float) -> Vector2:
 	var to_player := player.global_position - body.global_position
-	if to_player.length() > player_range:
-		return get_random_direction(delta)
 	if to_player.length() <= direct_range:
 		return to_player.normalized()
 
@@ -99,7 +97,9 @@ func _normal_step(player: Node2D, delta: float) -> Vector2:
 		_index = 1
 
 	if _path.is_empty():
-		return get_random_direction(delta)  # no route to the player
+		if not pathfinder.is_walkable(body.global_position):
+			return to_player.normalized() # return from outside the map so pathfinding can take over
+		return get_random_direction(delta) # no route to the player
 	_advance()
 	if _index >= _path.size():
 		return to_player.normalized()
