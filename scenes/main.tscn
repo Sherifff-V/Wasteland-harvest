@@ -59,6 +59,7 @@
 [ext_resource type="Texture2D" uid="uid://di5id43acnmw0" path="res://sprites/fence/fence4.png" id="41_r4e17"]
 [ext_resource type="Script" uid="uid://b1bnu37fex4dn" path="res://scripts/world/FenceLayer.gd" id="42_augu2"]
 [ext_resource type="Texture2D" uid="uid://gr5cilkwea34" path="res://sprites/home.png" id="43_tm6hj"]
+[ext_resource type="Script" uid="uid://dbcfw61kx120p" path="res://scripts/ui/DeathScreen.gd" id="60_kf5aa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
 texture = ExtResource("1_choun")
@@ -849,7 +850,6 @@ horizontal_alignment = 1
 uppercase = true
 
 [node name="InventoryContainer" type="PanelContainer" parent="UI" unique_id=1796511105]
-visible = false
 anchors_preset = 12
 anchor_top = 1.0
 anchor_right = 1.0
@@ -1502,5 +1502,67 @@ script = ExtResource("39_c6pm6")
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("40_5he1u")
+
+[node name="DeathScreen" type="Control" parent="UI" unique_id=1217807131 node_paths=PackedStringArray("day_label", "restart_button", "menu_button")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1880.0
+offset_bottom = -1040.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("60_kf5aa")
+day_label = NodePath("CenterContainer/VBoxContainer/DayLabel")
+restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
+menu_button = NodePath("CenterContainer/VBoxContainer/MenuButton")
+
+[node name="Dim" type="ColorRect" parent="UI/DeathScreen" unique_id=980028188]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 1883.0
+offset_bottom = 1043.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="CenterContainer" type="CenterContainer" parent="UI/DeathScreen" unique_id=1517031047]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1880.0
+offset_bottom = 1040.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DeathScreen/CenterContainer" unique_id=1699725332]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="UI/DeathScreen/CenterContainer/VBoxContainer" unique_id=62304282]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_og1vs")
+theme_override_font_sizes/font_size = 30
+text = "YOU DIED!"
+
+[node name="DayLabel" type="Label" parent="UI/DeathScreen/CenterContainer/VBoxContainer" unique_id=415637742]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+text = "DAY: N"
+
+[node name="RestartButton" type="Button" parent="UI/DeathScreen/CenterContainer/VBoxContainer" unique_id=1042285129]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+text = "RESPAWN"
+
+[node name="MenuButton" type="Button" parent="UI/DeathScreen/CenterContainer/VBoxContainer" unique_id=2007594328]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+text = "MENU"
 
 [node name="Ambient" type="CanvasModulate" parent="." unique_id=853558524]

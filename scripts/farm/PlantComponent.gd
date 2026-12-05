@@ -27,7 +27,7 @@ func interact(cell: Vector2i, item: ItemData) -> void:
 					var seed: ItemData = ItemDatabase.create_item(crop.seed_item_id)
 					ItemPickup.spawn(get_tree(), seed.id, crop.harvest_amount, selector.cell_to_world(cell))
 
-	 
+	
 	elif item.id == "hoe":
 		if not farm.can_plant(cell):
 			farm.dig_dirt(cell)
