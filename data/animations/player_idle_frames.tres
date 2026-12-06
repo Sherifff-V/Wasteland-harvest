@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://d0fhq5iu00xjx"]
+
+[ext_resource type="Texture2D" uid="uid://coexngl21kddq" path="res://sprites/animations/player/player_idle/player_idle_body1.png" id="1_oq84d"]
+[ext_resource type="Texture2D" uid="uid://cgf8fvreygoon" path="res://sprites/animations/player/player_idle/player_idle_body2.png" id="2_eih84"]
+[ext_resource type="Texture2D" uid="uid://cqjaq4toski0g" path="res://sprites/animations/player/player_idle/player_idle_body3.png" id="3_r3gp6"]
+[ext_resource type="Texture2D" uid="uid://bw8pub7421eu3" path="res://sprites/animations/player/player_idle/player_idle_body4.png" id="4_uglcy"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_oq84d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_eih84")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_r3gp6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uglcy")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}]

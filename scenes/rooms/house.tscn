@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bc5d4ysvr5g10"]
+
+[ext_resource type="Script" uid="uid://dncrnx5qjouex" path="res://scripts/rooms/InteriorRoom.gd" id="1_yoyuh"]
+[ext_resource type="Texture2D" uid="uid://ceuvgaumfdl3s" path="res://sprites/home/room_floor.png" id="2_jhjpb"]
+[ext_resource type="Texture2D" uid="uid://ce63mlye6bwjr" path="res://sprites/home/room_wall1.png" id="3_u3fao"]
+[ext_resource type="Texture2D" uid="uid://bfmw2frfwuvyl" path="res://sprites/home/room_wall2.png" id="4_vty7d"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icqri"]
+radius = 20.0
+
+[node name="House" type="Node2D" unique_id=1160656494 node_paths=PackedStringArray("size_sprite", "spawn_point", "exit_zone")]
+y_sort_enabled = true
+script = ExtResource("1_yoyuh")
+size_sprite = NodePath("Floor")
+spawn_point = NodePath("Spawnpoint")
+exit_zone = NodePath("ExitZone")
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=909858569]
+z_index = -5
+position = Vector2(0, 8)
+texture = ExtResource("2_jhjpb")
+
+[node name="Wall1" type="Sprite2D" parent="." unique_id=1656725200]
+z_index = -5
+position = Vector2(0, -1)
+texture = ExtResource("3_u3fao")
+
+[node name="Wall2" type="Sprite2D" parent="." unique_id=1565393420]
+z_index = -5
+position = Vector2(0, -56)
+texture = ExtResource("4_vty7d")
+
+[node name="Spawnpoint" type="Marker2D" parent="." unique_id=171607277]
+position = Vector2(-46, -24)
+
+[node name="ExitZone" type="Area2D" parent="." unique_id=1165129838]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitZone" unique_id=1064533653]
+position = Vector2(-52, -26)
+shape = SubResource("CircleShape2D_icqri")

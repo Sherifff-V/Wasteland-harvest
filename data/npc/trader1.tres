@@ -1,0 +1,60 @@
+[gd_resource type="Resource" script_class="NpcData" format=3 uid="uid://dt6iw52yl4upx"]
+
+[ext_resource type="Script" uid="uid://dl8mqaduseeal" path="res://data/NpcData.gd" id="1_hewy6"]
+[ext_resource type="Script" uid="uid://y23jpra3yka1" path="res://scripts/npc/behaviors/NpcBehavior.gd" id="1_q12ps"]
+[ext_resource type="Script" uid="uid://mpnb6h5ow4n1" path="res://scripts/inventory/TradeOffer.gd" id="2_ufsow"]
+[ext_resource type="Script" uid="uid://tff86ber1vi3" path="res://scripts/inventory/ItemAmount.gd" id="3_jm5vo"]
+[ext_resource type="Resource" uid="uid://lls38ho4og1" path="res://data/items/Cucumber.tres" id="4_c2rcy"]
+[ext_resource type="Resource" uid="uid://dbgmp3y7eq1yp" path="res://data/items/ammo_pistol.tres" id="5_cgq54"]
+[ext_resource type="Script" uid="uid://c4ewpdsoxyixl" path="res://scripts/npc/behaviors/TradeBehavior.gd" id="6_du6vh"]
+[ext_resource type="Resource" uid="uid://cjxm30isefoj4" path="res://data/items/Cucumber_seed.tres" id="6_jm5vo"]
+[ext_resource type="Texture2D" uid="uid://83ghwgn5ivp7" path="res://sprites/trade_placeholder.png" id="8_ufsow"]
+
+[sub_resource type="Resource" id="Resource_2cjbq"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("4_c2rcy")
+amount = 2
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_chjal"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("5_cgq54")
+amount = 10
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_5poiv"]
+script = ExtResource("2_ufsow")
+cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_2cjbq")])
+reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_chjal")])
+metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
+
+[sub_resource type="Resource" id="Resource_v45lg"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("5_cgq54")
+amount = 4
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_ky8g8"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("6_jm5vo")
+amount = 2
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_2yb5a"]
+script = ExtResource("2_ufsow")
+cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_v45lg")])
+reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_ky8g8")])
+metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
+
+[sub_resource type="Resource" id="Resource_5he1u"]
+script = ExtResource("6_du6vh")
+offers = Array[ExtResource("2_ufsow")]([SubResource("Resource_5poiv"), SubResource("Resource_2yb5a")])
+metadata/_custom_type_script = "uid://c4ewpdsoxyixl"
+
+[resource]
+script = ExtResource("1_hewy6")
+id = &"trader1"
+display_name = "John Wasteland"
+texture = ExtResource("8_ufsow")
+greeting = "hi"
+behaviors = Array[ExtResource("1_q12ps")]([SubResource("Resource_5he1u")])

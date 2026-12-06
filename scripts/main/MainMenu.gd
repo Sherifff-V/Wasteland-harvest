@@ -8,7 +8,6 @@ const CONTROLS := [
 	["Use / Shoot", "LMB"],
 	["Harvest / Interact", "interact"],
 	["Hotbar", "1-9 / Wheel"],
-	["Inventory (debug)", "debug_checkinventory"],
 ]
 
 @onready var play_button: Button = %PlayButton
@@ -40,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_play_pressed() -> void:
 	GameClock.isPaused = false
-	GameClock.light_modifier = null # найдёт Ambient уже в игровой сцене
+	GameClock.light_modifier = null
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_settings_pressed() -> void:

@@ -14,6 +14,7 @@ func _ready() -> void:
 	
 	#хп
 	hp_sys.hp_changed.connect(_on_hp_changed)
+	#hp_sys.died.connect(_on_death)
 	ui_comp.update_hp_lab(hp_sys.hp, hp_sys.maxhp)
 	
 	
@@ -27,6 +28,8 @@ func checkInventory() -> void: # debug only
 
 func take_damage(amount: int) -> void:
 	hp_sys.take_damage(amount)
+
+#func _on_death() -> void:
 
 func _on_hp_changed(new_hp: int) -> void:
 	ui_comp.update_hp_lab(new_hp, hp_sys.maxhp)
@@ -53,7 +56,7 @@ func _give_starting_loadout() -> void:
 	var ammo := ItemDatabase.create_item(&"ammo_pistol")
 	var hoe := ItemDatabase.create_item(&"hoe")
 	var seed := ItemDatabase.create_item(&"cucumber_seed")
-
+	
 	if pistol == null:
 		print("ОШИБКА: pistol.tres не загружен! Проверь id в файле.")
 		return
