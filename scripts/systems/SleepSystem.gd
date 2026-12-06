@@ -7,6 +7,7 @@ class_name SleepSystem extends Node
 @export_range(1.0, 20.0, 1.0) var sleep_time_multiplier: float = 5.0
 
 const eps := 0.05
+const sleep_eps := 15
 
 @onready var player: CharacterBody2D = get_parent() as CharacterBody2D
 @onready var input_component: InputComponent = player.get_node("InputComponent") as InputComponent
@@ -93,8 +94,8 @@ func try_sleep() -> void:
 	if hunger_system.hunger <= 0.0:
 		Messages.post("You're too hungry to sleep", Color.ORANGE_RED, 1.0)
 		return
-	if energy_system.energy >= energy_system.max_energy:
-		Messages.post("You're not tired", Color.ORANGE_RED, 1.0)
+	if energy_system.energy >= (energy_system.max_energy - sleep_eps):
+		Messages.post("You're not tired enough", Color.ORANGE_RED, 1.0)
 		return
 	if wave_system.wave_active == true:
 		Messages.post("Cannot sleep while wave is active", Color.ORANGE_RED, 1.0)
