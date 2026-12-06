@@ -6,16 +6,22 @@ class_name Player extends CharacterBody2D
 @onready var ui_comp: UIComponent = $UIComponent
 @onready var shooting: ShootingComponent = $ShootingComponent
 
-#хп
+#системы
 @onready var hp_sys = $HealthSystem
+@onready var energy_sys: EnergySystem = $EnergySystem
+@onready var hunger_sys = $HungerSystem
+@onready var sleep_sys: SleepSystem = $SleepSystem
 
 func _ready() -> void:
 	input_component.debug_checkinventorysig.connect(checkInventory)
 	
-	#хп
+	#системы
 	hp_sys.hp_changed.connect(_on_hp_changed)
-	#hp_sys.died.connect(_on_death)
-	ui_comp.update_hp_lab(hp_sys.hp, hp_sys.maxhp)
+	ui_comp.update_hp_bar(hp_sys.hp, hp_sys.maxhp)
+	energy_sys.energy_changed.connect(_on_energy_changed)
+	ui_comp.update_energy_bar(energy_sys.energy, energy_sys.max_energy)
+	hunger_sys.hunger_changed.connect(_on_hunger_changed)
+	ui_comp.update_hunger_bar(hunger_sys.hunger, hunger_sys.max_hunger)
 	
 	
 func checkInventory() -> void: # debug only
@@ -26,13 +32,20 @@ func checkInventory() -> void: # debug only
 		print("selected item name: ", selected_item.display_name, ", amount: ", inventory_comp.inventory.count(selected_item))
 	
 
+#системы
 func take_damage(amount: int) -> void:
 	hp_sys.take_damage(amount)
 
 #func _on_death() -> void:
 
 func _on_hp_changed(new_hp: int) -> void:
-	ui_comp.update_hp_lab(new_hp, hp_sys.maxhp)
+	ui_comp.update_hp_bar(new_hp, hp_sys.maxhp)
+
+func _on_energy_changed(current_energy: float) -> void:
+	ui_comp.update_energy_bar(current_energy, energy_sys.max_energy)
+
+func _on_hunger_changed(current_hunger: float) -> void:
+	ui_comp.update_hunger_bar(current_hunger, hunger_sys.max_hunger)
 
 func collect(item_id: StringName, amount: int) -> int:
 	var item: ItemData = ItemDatabase.create_item(item_id)
@@ -44,9 +57,12 @@ func collect(item_id: StringName, amount: int) -> int:
 		Messages.post("Inventory full", Color.ORANGE_RED, 2.0)
 	return left
 
+func disable_movement() -> void:
+	velocity = Vector2.ZERO
+
 func _physics_process(delta: float) -> void:
-	if hp_sys.isDead: #прекращение движения при смерти
-		velocity = Vector2.ZERO
+	if hp_sys.isDead or sleep_sys.is_sleeping: #прекращение движения при смерти или во сне
+		disable_movement()
 		return
 	movement_component.move(self, input_component.move_direction, delta)
 	

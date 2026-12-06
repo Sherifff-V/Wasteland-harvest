@@ -27,6 +27,8 @@
 [ext_resource type="SpriteFrames" uid="uid://1neaq36g0x2j" path="res://data/animations/right_hand_idle.tres" id="17_cjqg0"]
 [ext_resource type="Script" uid="uid://ckevbdcpdemh3" path="res://scripts/ui/HarvestPrompt.gd" id="17_muem4"]
 [ext_resource type="Script" uid="uid://dtldiom4kfncw" path="res://scripts/systems/HP_Script.gd" id="18_2wyq8"]
+[ext_resource type="Script" uid="uid://cwgrmsvlpg511" path="res://scripts/systems/EnergyScript.gd" id="18_energy"]
+[ext_resource type="Script" uid="uid://ciu7ihb65uxdl" path="res://scripts/systems/HungerScript.gd" id="18_hunger"]
 [ext_resource type="Script" uid="uid://b5bt66n6qq53t" path="res://scripts/player/hand_sprite.gd" id="18_txyw0"]
 [ext_resource type="SpriteFrames" uid="uid://qklibmpvchmr" path="res://data/animations/left_hand_idle.tres" id="18_vchkt"]
 [ext_resource type="Script" uid="uid://de1v3xebefjbb" path="res://scripts/enemy/EnemySpawner.gd" id="20_2f3dj"]
@@ -57,10 +59,20 @@
 [ext_resource type="Script" uid="uid://bq53lmm8ehexp" path="res://scripts/npc/NpcDialog.gd" id="40_5he1u"]
 [ext_resource type="Texture2D" uid="uid://b7be85lkrht04" path="res://sprites/fence/fence3.png" id="40_152kg"]
 [ext_resource type="Texture2D" uid="uid://di5id43acnmw0" path="res://sprites/fence/fence4.png" id="41_r4e17"]
+[ext_resource type="Texture2D" uid="uid://cujgtyln3g0gy" path="res://UI/vitals/bar.png" id="41_vital_base"]
 [ext_resource type="Script" uid="uid://b1bnu37fex4dn" path="res://scripts/world/FenceLayer.gd" id="42_augu2"]
+[ext_resource type="Texture2D" uid="uid://bfxlpp0txfteg" path="res://UI/vitals/hp.png" id="42_hp_icon"]
+[ext_resource type="Texture2D" uid="uid://dw2rumd4yi2go" path="res://UI/vitals/hpBar.png" id="43_hp_fill"]
 [ext_resource type="Texture2D" uid="uid://gr5cilkwea34" path="res://sprites/home/home.png" id="43_kf5aa"]
 [ext_resource type="PackedScene" uid="uid://b7pylh7h4wcnu" path="res://scenes/rooms/door.tscn" id="44_e755i"]
+[ext_resource type="Texture2D" uid="uid://c1os3ybs5qu8a" path="res://UI/vitals/energy.png" id="44_energy_icon"]
+[ext_resource type="Script" uid="uid://doewfu2pf3y5i" path="res://scripts/player/ConsumableComponent.gd" id="45_consumable"]
+[ext_resource type="Texture2D" uid="uid://lswy2yfwyw2o" path="res://UI/vitals/energyBar.png" id="45_energy_fill"]
 [ext_resource type="PackedScene" uid="uid://bc5d4ysvr5g10" path="res://scenes/rooms/house.tscn" id="45_ro3en"]
+[ext_resource type="Texture2D" uid="uid://vxalkpdl05xq" path="res://UI/vitals/hunger.png" id="46_hunger_icon"]
+[ext_resource type="Texture2D" uid="uid://ccs1e1r0hfylx" path="res://UI/vitals/hungerBar.png" id="47_hunger_fill"]
+[ext_resource type="Script" uid="uid://boe61yak7d63v" path="res://scripts/systems/SleepSystem.gd" id="48_sleep"]
+[ext_resource type="Script" uid="uid://pnjw50c7jpjh" path="res://scripts/systems/WaveSystem.gd" id="49_wave"]
 [ext_resource type="Script" uid="uid://dbcfw61kx120p" path="res://scripts/ui/DeathScreen.gd" id="60_kf5aa"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a8y0u"]
@@ -641,6 +653,8 @@ bg_color = Color(0, 0, 0, 0.15686275)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_atnei"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_icpst"]
+
 [node name="Main" type="Node" unique_id=1139472212]
 
 [node name="World" type="Node2D" parent="." unique_id=2040116306]
@@ -738,6 +752,9 @@ inventory_comp = NodePath("../InventoryComponent")
 [node name="InventoryComponent" type="Node" parent="World/Entities/Player" unique_id=191120833 groups=["player_inventory"]]
 script = ExtResource("6_o6xl0")
 
+[node name="ConsumableComponent" type="Node" parent="World/Entities/Player" unique_id=1988073766]
+script = ExtResource("45_consumable")
+
 [node name="UIComponent" type="Node" parent="World/Entities/Player" unique_id=142195541 node_paths=PackedStringArray("farm", "selector", "inv_comp")]
 script = ExtResource("14_jbj1t")
 farm = NodePath("../../../../Systems/Farm")
@@ -747,6 +764,17 @@ inv_comp = NodePath("../InventoryComponent")
 [node name="HealthSystem" type="Node" parent="World/Entities/Player" unique_id=921552606 node_paths=PackedStringArray("flash_target")]
 script = ExtResource("18_2wyq8")
 flash_target = NodePath("..")
+
+[node name="EnergySystem" type="Node" parent="World/Entities/Player" unique_id=835495589]
+script = ExtResource("18_energy")
+
+[node name="HungerSystem" type="Node" parent="World/Entities/Player" unique_id=1178908732]
+script = ExtResource("18_hunger")
+
+[node name="SleepSystem" type="Node" parent="World/Entities/Player" unique_id=253278795 node_paths=PackedStringArray("sleep_prompt", "sleep_fade")]
+script = ExtResource("48_sleep")
+sleep_prompt = NodePath("../../../../UI/SleepPrompt")
+sleep_fade = NodePath("../../../../UI/SleepFade")
 
 [node name="ShootingComponent" type="Node" parent="World/Entities/Player" unique_id=1421861856]
 script = ExtResource("26_5he1u")
@@ -805,16 +833,17 @@ crops_root = NodePath("../../World/Entities/Crops")
 crop_scene = ExtResource("14_jkv2x")
 player = NodePath("../../World/Entities/Player")
 
-[node name="EnemySpawner" type="Node" parent="Systems" unique_id=1210842153 node_paths=PackedStringArray("enemies_root", "player", "bounds", "pathfinder")]
+[node name="EnemySpawner" type="Node" parent="Systems" unique_id=1210842153 node_paths=PackedStringArray("enemies_root", "bounds")]
 script = ExtResource("20_2f3dj")
 enemy_scene = ExtResource("21_fv21b")
 pool = Array[ExtResource("21_yq6so")]([ExtResource("23_fv21b")])
 enemies_root = NodePath("../../World/Entities/Enemies")
-player = NodePath("../../World/Entities/Player")
-max_alive = 10
-interval = 2.0
 bounds = NodePath("../MapBounds")
-pathfinder = NodePath("../Pathfinder")
+
+[node name="WaveSystem" type="Node" parent="Systems" unique_id=818461114 node_paths=PackedStringArray("enemy_spawner", "sleep_system")]
+script = ExtResource("49_wave")
+enemy_spawner = NodePath("../EnemySpawner")
+sleep_system = NodePath("../../World/Entities/Player/SleepSystem")
 
 [node name="Pathfinder" type="Node" parent="Systems" unique_id=1650740212 node_paths=PackedStringArray("ground", "obstacle_layers")]
 script = ExtResource("20_2wyq8")
@@ -1473,20 +1502,6 @@ offset_right = 40.0
 offset_bottom = 40.0
 stretch_mode = 5
 
-[node name="HealthContainer" type="PanelContainer" parent="UI" unique_id=281249758]
-offset_left = 15.0
-offset_top = 14.0
-offset_right = 189.0
-offset_bottom = 45.0
-
-[node name="HealthLabel" type="Label" parent="UI/HealthContainer" unique_id=2006783149]
-layout_mode = 2
-theme_override_fonts/font = ExtResource("25_vxglm")
-theme_override_font_sizes/font_size = 24
-text = "HP: 100/100"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="MessageLog" type="VBoxContainer" parent="UI" unique_id=928073626]
 anchors_preset = 2
 anchor_top = 1.0
@@ -1497,6 +1512,198 @@ grow_vertical = 0
 size_flags_vertical = 8
 theme_override_constants/separation = 6
 script = ExtResource("39_c6pm6")
+
+[node name="MoodleContainer" type="PanelContainer" parent="UI" unique_id=275180276]
+offset_left = 15.0
+offset_top = 8.0
+offset_right = 267.0
+offset_bottom = 163.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_icpst")
+
+[node name="MoodleRows" type="VBoxContainer" parent="UI/MoodleContainer" unique_id=1629769145]
+layout_mode = 2
+theme_override_constants/separation = 0
+
+[node name="HealthRow" type="Control" parent="UI/MoodleContainer/MoodleRows" unique_id=1515322021]
+custom_minimum_size = Vector2(246, 50)
+layout_mode = 2
+
+[node name="HealthFill" type="TextureProgressBar" parent="UI/MoodleContainer/MoodleRows/HealthRow" unique_id=517506657]
+z_index = -1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 7.0
+offset_right = 232.0
+offset_bottom = 41.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("43_hp_fill")
+
+[node name="HealthBase" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/HealthRow" unique_id=1661279591]
+layout_mode = 0
+offset_right = 246.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("41_vital_base")
+
+[node name="HealthIcon" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/HealthRow" unique_id=720202646]
+z_index = 1
+layout_mode = 0
+offset_left = 14.0
+offset_top = 10.0
+offset_right = 47.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("42_hp_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthText" type="Label" parent="UI/MoodleContainer/MoodleRows/HealthRow" unique_id=1414232133]
+layout_mode = 0
+offset_left = 139.0
+offset_top = 15.0
+offset_right = 193.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 13
+text = "HEALTH"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="EnergyRow" type="Control" parent="UI/MoodleContainer/MoodleRows" unique_id=1084510218]
+custom_minimum_size = Vector2(246, 50)
+layout_mode = 2
+
+[node name="EnergyFill" type="TextureProgressBar" parent="UI/MoodleContainer/MoodleRows/EnergyRow" unique_id=776613060]
+z_index = -1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 7.0
+offset_right = 232.0
+offset_bottom = 41.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("45_energy_fill")
+
+[node name="EnergyBase" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/EnergyRow" unique_id=257874717]
+layout_mode = 0
+offset_right = 246.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("41_vital_base")
+
+[node name="EnergyIcon" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/EnergyRow" unique_id=1701269249]
+z_index = 1
+layout_mode = 0
+offset_left = 15.0
+offset_top = 12.0
+offset_right = 48.0
+offset_bottom = 42.0
+mouse_filter = 2
+texture = ExtResource("44_energy_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="EnergyText" type="Label" parent="UI/MoodleContainer/MoodleRows/EnergyRow" unique_id=1094695586]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 15.0
+offset_right = 196.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 13
+text = "ENERGY"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="HungerRow" type="Control" parent="UI/MoodleContainer/MoodleRows" unique_id=1099079111]
+custom_minimum_size = Vector2(246, 50)
+layout_mode = 2
+
+[node name="HungerFill" type="TextureProgressBar" parent="UI/MoodleContainer/MoodleRows/HungerRow" unique_id=2128070863]
+z_index = -1
+layout_mode = 0
+offset_left = 78.0
+offset_top = 7.0
+offset_right = 232.0
+offset_bottom = 41.0
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+texture_progress = ExtResource("47_hunger_fill")
+
+[node name="HungerBase" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/HungerRow" unique_id=1815006271]
+layout_mode = 0
+offset_right = 246.0
+offset_bottom = 50.0
+mouse_filter = 2
+texture = ExtResource("41_vital_base")
+
+[node name="HungerIcon" type="TextureRect" parent="UI/MoodleContainer/MoodleRows/HungerRow" unique_id=550509826]
+z_index = 1
+layout_mode = 0
+offset_left = 16.0
+offset_top = 9.0
+offset_right = 49.0
+offset_bottom = 39.0
+mouse_filter = 2
+texture = ExtResource("46_hunger_icon")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HungerText" type="Label" parent="UI/MoodleContainer/MoodleRows/HungerRow" unique_id=1196654818]
+layout_mode = 0
+offset_left = 137.0
+offset_top = 15.0
+offset_right = 196.0
+offset_bottom = 33.0
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 13
+text = "HUNGER"
+horizontal_alignment = 1
+uppercase = true
+
+[node name="EatPrompt" type="PanelContainer" parent="UI" unique_id=2097567402]
+offset_left = 876.0
+offset_top = 918.0
+offset_right = 1055.0
+offset_bottom = 949.0
+
+[node name="EatLabel" type="Label" parent="UI/EatPrompt" unique_id=131038272]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 24
+text = "Eat ( LMB )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SleepPrompt" type="PanelContainer" parent="UI" unique_id=505763589]
+visible = false
+offset_left = 876.0
+offset_top = 876.0
+offset_right = 1055.0
+offset_bottom = 907.0
+
+[node name="SleepLabel" type="Label" parent="UI/SleepPrompt" unique_id=504424335]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("25_vxglm")
+theme_override_font_sizes/font_size = 24
+text = "Sleep ( F )"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SleepFade" type="ColorRect" parent="UI" unique_id=2127556286]
+visible = false
+z_index = 100
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
 
 [node name="NpcDialog" type="PanelContainer" parent="UI" unique_id=483738291]
 offset_right = 40.0
