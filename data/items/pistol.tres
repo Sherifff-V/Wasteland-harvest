@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cvyeq2xa2wlaq" path="res://data/items/WeaponData.gd" id="1"]
 [ext_resource type="PackedScene" uid="uid://dbygif6b0mttc" path="res://scenes/bullet.tscn" id="1_jc6um"]
+[ext_resource type="Texture2D" uid="uid://dyw3lna141b2n" path="res://sprites/items/revolver .png" id="2_l7boo"]
 
 [resource]
 script = ExtResource("1")
@@ -11,4 +12,5 @@ bullet_scene = ExtResource("1_jc6um")
 spread = 2.5
 id = &"pistol"
 display_name = "Пистолет"
+icon = ExtResource("2_l7boo")
 max_stack = 1

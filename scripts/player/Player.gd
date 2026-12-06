@@ -36,6 +36,8 @@ func checkInventory() -> void: # debug only
 func take_damage(amount: int) -> void:
 	hp_sys.take_damage(amount)
 
+#func _on_death() -> void:
+
 func _on_hp_changed(new_hp: int) -> void:
 	ui_comp.update_hp_bar(new_hp, hp_sys.maxhp)
 
@@ -70,7 +72,7 @@ func _give_starting_loadout() -> void:
 	var ammo := ItemDatabase.create_item(&"ammo_pistol")
 	var hoe := ItemDatabase.create_item(&"hoe")
 	var seed := ItemDatabase.create_item(&"cucumber_seed")
-
+	
 	if pistol == null:
 		print("ОШИБКА: pistol.tres не загружен! Проверь id в файле.")
 		return

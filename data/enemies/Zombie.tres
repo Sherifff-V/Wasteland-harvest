@@ -3,13 +3,13 @@
 [ext_resource type="Script" uid="uid://cnhyvsimoy4pl" path="res://data/ItemData.gd" id="1_u7gq5"]
 [ext_resource type="Resource" uid="uid://cjxm30isefoj4" path="res://data/items/Cucumber_seed.tres" id="2_rjoty"]
 [ext_resource type="Script" uid="uid://pvx4ixj6r2cp" path="res://data/enemies/EnemyData.gd" id="3_pfy13"]
-[ext_resource type="Texture2D" uid="uid://dek58okd27imv" path="res://sprites/enemy_placeholder.png" id="4_h47p1"]
+[ext_resource type="Texture2D" uid="uid://dbnb524o08pvi" path="res://sprites/enemy/zomb.png" id="4_u7gq5"]
 
 [resource]
 script = ExtResource("3_pfy13")
 id = &"zombie"
 display_name = "Zombie"
-texture = ExtResource("4_h47p1")
+texture = ExtResource("4_u7gq5")
 max_health = 6
 speed = 65.0
 detection_range = 350.0

@@ -22,8 +22,10 @@ var _previous_time_scale := 1.0
 
 
 func _ready() -> void:
+	if bed == null:
+		bed = get_tree().get_first_node_in_group("sleep_bed") as Area2D
 	if bed == null or sleep_prompt == null or sleep_fade == null:
-		push_error("SleepSystem: назначь Bed, SleepPrompt и SleepFade в сцене.")
+		push_error("SleepSystem: не найдены Bed (группа sleep_bed), SleepPrompt или SleepFade.")
 		set_process(false)
 		return
 

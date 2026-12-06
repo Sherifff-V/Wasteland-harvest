@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dek58okd27imv"
-path="res://.godot/imported/enemy_placeholder.png-d8fe8448c110782bf337134f29fc7171.ctex"
+uid="uid://dq2ului7o1af3"
+path="res://.godot/imported/fence2.png-935de3eb51abab5209689ca50ac956db.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/enemy_placeholder.png"
-dest_files=["res://.godot/imported/enemy_placeholder.png-d8fe8448c110782bf337134f29fc7171.ctex"]
+source_file="res://sprites/fence/fence2.png"
+dest_files=["res://.godot/imported/fence2.png-935de3eb51abab5209689ca50ac956db.ctex"]
 
 [params]
 

@@ -42,6 +42,3 @@ func _hit(target: Node) -> void:
 	elif target.has_method("on_bullet_hit"):
 		target.on_bullet_hit(damage)
 	queue_free()
-
-func _draw() -> void:
-	draw_circle(Vector2.ZERO, 8.0, Color.YELLOW)
