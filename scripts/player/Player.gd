@@ -23,9 +23,9 @@ func _ready() -> void:
 	hunger_sys.hunger_changed.connect(_on_hunger_changed)
 	ui_comp.update_hunger_bar(hunger_sys.hunger, hunger_sys.max_hunger)
 	
+	GameClock.game_started.connect(_on_game_start)
 	
 func checkInventory() -> void: # debug only
-	_give_starting_loadout()
 		
 	var selected_item = inventory_comp.get_selected().item
 	if selected_item:
@@ -36,7 +36,9 @@ func checkInventory() -> void: # debug only
 func take_damage(amount: int) -> void:
 	hp_sys.take_damage(amount)
 
-#func _on_death() -> void:
+func _on_game_start() -> void:
+	_give_starting_loadout()
+	print("game started")
 
 func _on_hp_changed(new_hp: int) -> void:
 	ui_comp.update_hp_bar(new_hp, hp_sys.maxhp)
@@ -68,10 +70,10 @@ func _physics_process(delta: float) -> void:
 	
 func _give_starting_loadout() -> void:
 	var inv := inventory_comp.inventory
-	var pistol := ItemDatabase.create_item(&"pistol")
-	var ammo := ItemDatabase.create_item(&"ammo_pistol")
-	var hoe := ItemDatabase.create_item(&"hoe")
-	var seed := ItemDatabase.create_item(&"cucumber_seed")
+	var pistol = ItemDatabase.create_item(&"pistol")
+	var ammo = ItemDatabase.create_item(&"ammo_pistol")
+	var hoe = ItemDatabase.create_item(&"hoe")
+	var seed = ItemDatabase.create_item(&"cucumber_seed")
 	
 	if pistol == null:
 		print("ОШИБКА: pistol.tres не загружен! Проверь id в файле.")
