@@ -27,10 +27,11 @@ func _ready() -> void:
 	controls_button.pressed.connect(_open_controls)
 	quit_button.pressed.connect(_on_quit_pressed)
 	back_button.pressed.connect(_close_controls)
-
 	_fill_controls()
 	controls_panel.hide()
 	play_button.grab_focus() # Enter / пробел сразу запускают игру
+	
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if controls_panel.visible and event.is_action_pressed("ui_cancel"):
