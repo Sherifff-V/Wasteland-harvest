@@ -711,12 +711,12 @@ polygon = PackedVector2Array(-36, -20, 36, -20, 36, 20, -36, 20)
 color = Color(0.67, 0.62, 0.48, 1)
 polygon = PackedVector2Array(-32, -25, 32, -25, 32, 10, -32, 10)
 
+[node name="InteractionArea" type="CollisionShape2D" parent="World/Entities/Bed" unique_id=1839038866]
+shape = SubResource("CircleShape2D_bed")
+
 [node name="Pillow" type="Polygon2D" parent="World/Entities/Bed" unique_id=500846812]
 color = Color(0.83, 0.79, 0.66, 1)
 polygon = PackedVector2Array(-27, -21, -12, -21, -12, 5, -27, 6)
-
-[node name="InteractionArea" type="CollisionShape2D" parent="World/Entities/Bed" unique_id=1839038866]
-shape = SubResource("CircleShape2D_bed")
 
 [node name="Enemies" type="Node2D" parent="World/Entities" unique_id=827090988]
 y_sort_enabled = true
