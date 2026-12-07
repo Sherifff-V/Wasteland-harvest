@@ -71,15 +71,27 @@ func _physics_process(delta: float) -> void:
 func _give_starting_loadout() -> void:
 	var inv := inventory_comp.inventory
 	var pistol = ItemDatabase.create_item(&"pistol")
+	var shotgun = ItemDatabase.create_item(&"shotgun")
+	var shovel = ItemDatabase.create_item(&"shovel")
 	var ammo = ItemDatabase.create_item(&"ammo_pistol")
+	var ammo_shell = ItemDatabase.create_item(&"ammo_shell")
 	var hoe = ItemDatabase.create_item(&"hoe")
 	var seed = ItemDatabase.create_item(&"cucumber_seed")
 	
 	if pistol == null:
-		print("ОШИБКА: pistol.tres не загружен! Проверь id в файле.")
+		print("ОШИБКА: pistol.tres не загружен!")
+		return
+	if shotgun == null:
+		print("ОШИБКА: shotgun.tres не загружен!")
+		return
+	if shovel == null:
+		print("ОШИБКА: shovel.tres не загружен!")
 		return
 	if ammo == null:
 		print("ОШИБКА: ammo_pistol.tres не загружен!")
+		return
+	if ammo_shell == null:
+		print("ОШИБКА: ammo_shell.tres не загружен!")
 		return
 	
 	if inventory_comp.inventory.count(hoe) == 0: 
@@ -87,5 +99,10 @@ func _give_starting_loadout() -> void:
 	inventory_comp.inventory.add(seed, 5)
 	
 	if inv.count(pistol) < 1:
-		inv.add(pistol, 1)
-	inv.add(ammo, 30)
+		inv.add_to_slot(pistol, 6, 1)
+	if inv.count(shotgun) < 1:
+		inv.add_to_slot(shotgun, 7, 1)
+	if inv.count(shovel) < 1:
+		inv.add_to_slot(shovel, 8, 1)
+	inv.add_to_slot(ammo, 3, 30)
+	inv.add_to_slot(ammo_shell, 4, 12)

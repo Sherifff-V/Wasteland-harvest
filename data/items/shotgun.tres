@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://b5uay1st7bs6o"]
+
+[ext_resource type="PackedScene" uid="uid://dbygif6b0mttc" path="res://scenes/bullet.tscn" id="1_4d1mo"]
+[ext_resource type="Script" uid="uid://cvyeq2xa2wlaq" path="res://data/items/WeaponData.gd" id="1_35xtt"]
+[ext_resource type="Texture2D" uid="uid://myr6anm108wl" path="res://sprites/items/shotgun.png" id="2_xtvl4"]
+
+[resource]
+script = ExtResource("1_35xtt")
+ammo_id = &"ammo_shell"
+damage = 3
+cooldown = 0.8
+bullet_scene = ExtResource("1_4d1mo")
+pellets = 6
+spread = 15.0
+melee_range = 0.0
+id = &"shotgun"
+display_name = "Дробовик"
+icon = ExtResource("2_xtvl4")
+max_stack = 1
+metadata/_custom_type_script = "uid://cvyeq2xa2wlaq"

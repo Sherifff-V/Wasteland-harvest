@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://1g3ghfuoef6q"]
+
+[ext_resource type="Texture2D" uid="uid://bpfcagfrhjl48" path="res://sprites/items/shovel.png" id="1_76q58"]
+[ext_resource type="Script" uid="uid://cvyeq2xa2wlaq" path="res://data/items/WeaponData.gd" id="1_oyy78"]
+
+[resource]
+script = ExtResource("1_oyy78")
+ammo_id = &""
+damage = 7
+cooldown = 1.5
+spread = 0.0
+durability = 100
+is_melee = true
+id = &"shovel"
+display_name = "Лопата"
+icon = ExtResource("1_76q58")
+max_stack = 1
+metadata/_custom_type_script = "uid://cvyeq2xa2wlaq"
