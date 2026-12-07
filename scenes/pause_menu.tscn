@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dyp7a3xx6mq0u"]
+
+[ext_resource type="Script" uid="uid://t5dslhbktxcx" path="res://scripts/ui/PauseMenu.gd" id="1_pause"]
+[ext_resource type="FontFile" uid="uid://cd6qem26iwgdh" path="res://data/fonts/Silkscreen-Bold.ttf" id="2_bold"]
+[ext_resource type="FontFile" uid="uid://ik1waoi1obal" path="res://data/fonts/Silkscreen-Regular.ttf" id="3_regular"]
+
+[node name="PauseMenu" type="Control" unique_id=1271140770 node_paths=PackedStringArray("day_label", "resume_button", "restart_button", "menu_button")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pause")
+day_label = NodePath("CenterContainer/VBoxContainer/DayLabel")
+resume_button = NodePath("CenterContainer/VBoxContainer/ResumeButton")
+restart_button = NodePath("CenterContainer/VBoxContainer/RestartButton")
+menu_button = NodePath("CenterContainer/VBoxContainer/MenuButton")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1654955510]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.47058824)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=499646027]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=649731804]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=909408204]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_bold")
+theme_override_font_sizes/font_size = 30
+text = "PAUSED"
+
+[node name="DayLabel" type="Label" parent="CenterContainer/VBoxContainer" unique_id=1568935843]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_regular")
+text = "DAY: N"
+
+[node name="ResumeButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=490885673]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_regular")
+text = "RESUME"
+
+[node name="RestartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=639733355]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_regular")
+text = "RESTART"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=222764676]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_regular")
+text = "MENU"

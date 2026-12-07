@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Wasteland Harvest"
 run/main_scene="res://scenes/main_menu.tscn"
-config/features=PackedStringArray("4.7", "C#", "Mobile")
+config/features=PackedStringArray("4.7", "Mobile")
 config/icon="uid://cxmwkvvh2vkvf"
 
 [autoload]
@@ -20,9 +20,12 @@ config/icon="uid://cxmwkvvh2vkvf"
 GameClock="*uid://bjrhoq7cec0vy"
 ItemDatabase="*uid://68pd241j7eeh"
 Messages="*uid://cg3edqd1wbtik"
+Rooms="*uid://dykn70k7r8w80"
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -99,8 +102,7 @@ slot_9={
 }
 debug_checkinventory={
 "deadzone": 0.2,
-"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":true,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":69,"key_label":0,"unicode":101,"location":0,"echo":false,"script":null)
-]
+"events": []
 }
 interact={
 "deadzone": 0.2,
@@ -115,6 +117,11 @@ scroll_up={
 scroll_down={
 "deadzone": 0.2,
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":16,"position":Vector2(94, 18),"global_position":Vector2(103, 66),"factor":1.0,"button_index":5,"canceled":false,"pressed":true,"double_click":false,"script":null)
+]
+}
+exit={
+"deadzone": 0.2,
+"events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":4194305,"key_label":0,"unicode":0,"location":0,"echo":false,"script":null)
 ]
 }
 

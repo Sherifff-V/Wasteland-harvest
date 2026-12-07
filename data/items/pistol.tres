@@ -6,8 +6,10 @@
 
 [resource]
 script = ExtResource("1")
-damage = 3
+damage = 2
+cooldown = 0.33
 bullet_scene = ExtResource("1_jc6um")
+spread = 2.5
 id = &"pistol"
 display_name = "Пистолет"
 icon = ExtResource("2_l7boo")

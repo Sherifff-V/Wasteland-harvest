@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://b52giq7vgx5hy"]
+
+[ext_resource type="Script" uid="uid://0nhb5hnt4b6k" path="res://scripts/npc/npc.gd" id="1_nh2m4"]
+[ext_resource type="Resource" uid="uid://dt6iw52yl4upx" path="res://data/npc/trader1.tres" id="2_abqhh"]
+[ext_resource type="FontFile" uid="uid://ik1waoi1obal" path="res://data/fonts/Silkscreen-Regular.ttf" id="3_rv78h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nh2m4"]
+size = Vector2(14, 18)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_icqri"]
+radius = 27.0
+
+[node name="Npc" type="CharacterBody2D" unique_id=568314697]
+script = ExtResource("1_nh2m4")
+data = ExtResource("2_abqhh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004537167]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1406808711]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_nh2m4")
+
+[node name="InteractZone" type="Area2D" parent="." unique_id=1077047818]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractZone" unique_id=765234075]
+shape = SubResource("CircleShape2D_icqri")
+
+[node name="Hint" type="Label" parent="." unique_id=714747663]
+texture_filter = 1
+offset_left = -29.0
+offset_top = -48.0
+offset_right = 30.0
+offset_bottom = -25.0
+theme_override_fonts/font = ExtResource("3_rv78h")
+text = "TALK (F)"

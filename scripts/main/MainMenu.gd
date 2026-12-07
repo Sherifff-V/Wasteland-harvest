@@ -8,7 +8,6 @@ const CONTROLS := [
 	["Use / Shoot", "LMB"],
 	["Harvest / Interact", "interact"],
 	["Hotbar", "1-9 / Wheel"],
-	["Inventory (debug)", "debug_checkinventory"],
 ]
 
 @onready var play_button: Button = %PlayButton
@@ -28,10 +27,11 @@ func _ready() -> void:
 	controls_button.pressed.connect(_open_controls)
 	quit_button.pressed.connect(_on_quit_pressed)
 	back_button.pressed.connect(_close_controls)
-
 	_fill_controls()
 	controls_panel.hide()
 	play_button.grab_focus() # Enter / пробел сразу запускают игру
+	
+
 
 func _unhandled_input(event: InputEvent) -> void:
 	if controls_panel.visible and event.is_action_pressed("ui_cancel"):
@@ -40,7 +40,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_play_pressed() -> void:
 	GameClock.isPaused = false
-	GameClock.light_modifier = null # найдёт Ambient уже в игровой сцене
+	GameClock.light_modifier = null
 	get_tree().change_scene_to_file(GAME_SCENE)
 
 func _on_settings_pressed() -> void:
