@@ -37,22 +37,39 @@
 
 ```text
 Wasteland-Harvest/           Корень проекта
-  assets/
-    sprites/                 Спрайты и тайлы
-    audio/                   Звуки и музыка
-  data/                      
-    crops.json               Параметры культур
-    enemies.json             Параметры врагов
+  sprites/                   Спрайты и тайлы (animations, crops, enemy, fence, ground, home, items), логотипы, слоты инвентаря
+  data/                      Данные игры (ресурсы Godot .tres и описывающие их скрипты)
+    animations/              Кадры анимаций игрока и рук
+    crops/                   CropData — параметры культур
+    enemies/                 EnemyData, Zombie.tres — параметры врагов
+    items/                   WeaponData и предметы (огурец, семена, мотыга, пистолет, патроны)
+    npc/                     Данные NPC (торговец)
+    fonts/                   Шрифты Silkscreen и Pixelify Sans
+    ItemData.gd, NpcData.gd, SeedItem.gd   Базовые классы данных
+    day_night_gradient.tres  Градиент освещения дня и ночи
   scenes/                    Сцены
-    main.tscn                Главная сцена
+    main.tscn                Главная игровая сцена
+    main_menu.tscn           Главное меню
+    enemy.tscn, bullet.tscn, crop.tscn, npc.tscn, item_pickup.tscn   Игровые объекты
+    rooms/                   Интерьеры (house.tscn) и двери (door.tscn)
   scripts/
-    main/                    Точка входа, смена сцен
-    day_night/               Цикл дня и ночи
-    farm/                    Логика посадки и сбора урожая
-    enemy/                   Базовое поведение мутанта
+    main/                    Точка входа, главное меню
+    day_night/               Цикл дня и ночи (GameClock)
+    farm/                    Логика посадки, роста и сбора урожая
+    enemy/                   Поведение мутантов, спавн
+    combat/                  Пули
+    player/                  Игрок: ввод, движение, анимации, стрельба, расходники
+    inventory/               Инвентарь, слоты, торговые предложения
+    npc/                     NPC, диалоги и торговля (behaviors/)
+    rooms/                   Комнаты и двери
+    systems/                 Здоровье, голод, энергия, сон, волны, сообщения, предметы, границы карты, поиск пути
+    ui/                      Экран смерти, меню паузы, подсказки, лог сообщений, слоты инвентаря
+    world/                   Забор и элементы мира
   UI/
     main_menu.tscn           Главное меню
-    hud.tscn                 Игровой интерфейс  
+    hud.tscn                 Игровой интерфейс
+    pause_menu.tscn          Меню паузы
+    vitals/                  Иконки и шкалы здоровья, голода, энергии
   project.godot              Конфигурация проекта
 ```
 
