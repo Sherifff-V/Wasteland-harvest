@@ -125,8 +125,8 @@ func _melee_attack() -> void:
 			collider.take_damage(damage)
 			hit_count += 1
 
-	if hit_count > 0:
-		_reduce_durability()
+	#if hit_count > 0:
+		#_reduce_durability()
 
 func _reduce_durability() -> void:
 	if _weapon.durability <= 0:
