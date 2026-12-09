@@ -1,0 +1,39 @@
+name: zero build
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows:
+    name: Export Windows game
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Export with Godot 4.7.2 .NET
+        id: export
+        uses: firebelley/godot-export@v8.0.0
+        with:
+          godot_executable_download_url: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_linux_x86_64.zip
+          godot_export_templates_download_url: https://github.com/godotengine/godot-builds/releases/download/4.7.2-stable/Godot_v4.7.2-stable_mono_export_templates.tpz
+          relative_project_path: ./
+          relative_export_path: build
+          presets_to_export: Windows Desktop
+          archive_output: true
+          cache: true
+
+      - name: Upload zero build
+        uses: actions/upload-artifact@v4
+        with:
+          name: zero build
+          path: ${{ steps.export.outputs.archive_directory }}/*
+          if-no-files-found: error
+          retention-days: 14
