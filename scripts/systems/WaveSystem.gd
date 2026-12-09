@@ -5,8 +5,8 @@ class_name WaveSystem extends Node
 
 const wave_start := 16.0
 const wave_end := 0.0
-const mobs_count := 20
-const mob_mult := 1.5
+const mobs_count := 6
+const mob_mult := 1.3
 const spawn_ratio := 0.3
 
 var wave_number := 0
