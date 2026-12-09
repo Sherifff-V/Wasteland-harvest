@@ -77,7 +77,14 @@ func _try_shoot(aim_pos: Vector2) -> void:
 
 	_cooldown_left = _weapon.cooldown
 	var origin := muzzle.global_position if muzzle != null else player.global_position
-	var dir := (aim_pos - origin).normalized()
+	var nearest_enemy: Node2D = _find_nearest_enemy(origin, 500.0)
+	var dir: Vector2
+
+	if nearest_enemy != null:
+		dir = (nearest_enemy.global_position - origin).normalized()
+		print("  Цель: ", nearest_enemy.name)
+	else:
+		dir = (aim_pos - origin).normalized()
 
 	for i in _weapon.pellets:
 		var angle := deg_to_rad(randf_range(-_weapon.spread, _weapon.spread))
