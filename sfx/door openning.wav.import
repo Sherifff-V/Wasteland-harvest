@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bgq23rc53aj8d"
+path="res://.godot/imported/door openning.wav-483c2a2c7059068cc7c4cc0be10cde1e.sample"
+
+[deps]
+
+source_file="res://sfx/door openning.wav"
+dest_files=["res://.godot/imported/door openning.wav-483c2a2c7059068cc7c4cc0be10cde1e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

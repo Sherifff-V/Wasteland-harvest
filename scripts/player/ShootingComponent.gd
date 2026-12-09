@@ -76,15 +76,7 @@ func _try_shoot(aim_pos: Vector2) -> void:
 
 	_cooldown_left = _weapon.cooldown
 	var origin := muzzle.global_position if muzzle != null else player.global_position
-
-	var nearest_enemy: Node2D = _find_nearest_enemy(origin, 500.0)
-	var dir: Vector2
-
-	if nearest_enemy != null:
-		dir = (nearest_enemy.global_position - origin).normalized()
-		print("  Цель: ", nearest_enemy.name)
-	else:
-		dir = (aim_pos - origin).normalized()
+	var dir := (aim_pos - origin).normalized()
 
 	for i in _weapon.pellets:
 		var angle := deg_to_rad(randf_range(-_weapon.spread, _weapon.spread))
@@ -111,7 +103,7 @@ func _melee_attack() -> void:
 	circle_shape.radius = range
 	query.shape = circle_shape
 	query.transform = Transform2D(0, origin)
-	query.collision_mask = 2
+	query.collision_mask = 4
 
 	var results := space_state.intersect_shape(query, 10)
 
@@ -164,7 +156,7 @@ func _find_nearest_enemy(origin: Vector2, max_range: float) -> Node2D:
 	circle_shape.radius = max_range
 	query.shape = circle_shape
 	query.transform = Transform2D(0, origin)
-	query.collision_mask = 2
+	query.collision_mask = 4
 
 	var results := space_state.intersect_shape(query, 10)
 	var nearest: Node2D = null

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfwmlcrsw3up6"
+path="res://.godot/imported/ui inventory.wav-cec9224deb3cbd24542c064f85b6478c.sample"
+
+[deps]
+
+source_file="res://sfx/ui inventory.wav"
+dest_files=["res://.godot/imported/ui inventory.wav-cec9224deb3cbd24542c064f85b6478c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
