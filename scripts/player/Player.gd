@@ -34,7 +34,10 @@ func checkInventory() -> void: # debug only
 
 #системы
 func take_damage(amount: int) -> void:
+	var previous_hp: int = hp_sys.hp
 	hp_sys.take_damage(amount)
+	if hp_sys.hp < previous_hp:
+		Sfx.play_variant(Sfx.PLAYER_DAMAGE)
 
 func _on_game_start() -> void:
 	_give_starting_loadout()

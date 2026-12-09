@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bex1cutyq7t77"
+path="res://.godot/imported/enemy damage4.wav-aa47116819e6a956cf17ba6685484a4e.sample"
+
+[deps]
+
+source_file="res://sfx/enemy damage4.wav"
+dest_files=["res://.godot/imported/enemy damage4.wav-aa47116819e6a956cf17ba6685484a4e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

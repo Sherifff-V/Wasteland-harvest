@@ -73,6 +73,7 @@ func _try_shoot(aim_pos: Vector2) -> void:
 		return
 
 	print("Выстрел из ", _weapon.display_name, " | Урон: ", _weapon.damage)
+	Sfx.play(Sfx.SHOOTING)
 
 	_cooldown_left = _weapon.cooldown
 	var origin := muzzle.global_position if muzzle != null else player.global_position

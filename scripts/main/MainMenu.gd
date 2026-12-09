@@ -19,6 +19,8 @@ const CONTROLS := [
 @onready var back_button: Button = %BackButton
 
 func _ready() -> void:
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_play_button_click)
 	# время не должно идти, пока игрок сидит в меню
 	GameClock.isPaused = true
 
@@ -31,6 +33,9 @@ func _ready() -> void:
 	controls_panel.hide()
 	play_button.grab_focus() # Enter / пробел сразу запускают игру
 	
+func _play_button_click() -> void:
+	Sfx.play(Sfx.UI_CLICK)
+
 
 
 func _unhandled_input(event: InputEvent) -> void:
