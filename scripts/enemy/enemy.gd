@@ -41,7 +41,13 @@ func _attack() -> void:
 		damage_comp.try_attack(target)
 
 func take_damage(amount: int) -> void:
+	var previous_hp: int = health_comp.hp
 	health_comp.take_damage(amount)
+	if health_comp.hp < previous_hp:
+		if health_comp.isDead:
+			Sfx.play_variant(Sfx.ENEMY_DEATH)
+		else:
+			Sfx.play_variant(Sfx.ENEMY_DAMAGE)
 
 func _on_died() -> void:
 	print("enemy killed the player")

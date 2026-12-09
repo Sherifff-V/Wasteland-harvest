@@ -41,3 +41,4 @@ func _on_left_click_pressed(_world_pos: Vector2) -> void:
 	if inventory_comp.inventory.remove(selected_item, 1):
 		hunger_system.satisfy_hunger(CUCUMBER_HUNGER_RESTORED)
 		player.get_node("AnimationComponent").use_item()
+		Sfx.play(Sfx.EATING)

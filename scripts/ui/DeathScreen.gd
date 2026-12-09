@@ -11,6 +11,8 @@ var day_text := "YOU LASTED UNTIL DAY {day}"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	hide()
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_play_button_click)
 	
 	if restart_button:
 		restart_button.pressed.connect(_restart)
@@ -26,6 +28,9 @@ func _ready() -> void:
 		if child is HealthSystem:
 			(child as HealthSystem).died.connect(_on_player_died)
 			return
+
+func _play_button_click() -> void:
+	Sfx.play(Sfx.UI_CLICK)
 
 func _exit_tree() -> void:
 	var player := get_tree().get_first_node_in_group("player")

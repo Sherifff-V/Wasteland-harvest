@@ -27,4 +27,6 @@ func _on_body_exited(body: Node2D) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _player and event.is_action_pressed(action):
 		get_viewport().set_input_as_handled()
-		Rooms.enter(room, _player)
+		if room != null:
+			Sfx.play(Sfx.DOOR)
+			Rooms.enter(room, _player)

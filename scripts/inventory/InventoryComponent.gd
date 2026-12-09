@@ -16,6 +16,7 @@ func _ready() -> void:
 	input.mouse_scroll.connect(on_mouse_scroll)
 
 func on_slot_selected(index: int) -> void:
+	Sfx.play(Sfx.UI_INVENTORY)
 	if selected_index == index:
 		deselect.emit(index)
 		selected_index = -1
@@ -26,6 +27,7 @@ func on_slot_selected(index: int) -> void:
 	selection.selection_clear(index)
 
 func on_mouse_scroll(up: bool) -> void:
+	Sfx.play(Sfx.UI_INVENTORY)
 	if up:
 		selected_index = clampi(selected_index-1, 0, size - 1)
 	else:

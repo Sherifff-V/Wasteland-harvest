@@ -16,6 +16,8 @@ var day_text := "DAY: {day}"
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS # должно работать, пока дерево на паузе
 	hide()
+	for button in find_children("*", "Button", true, false):
+		button.pressed.connect(_play_button_click)
 
 	if resume_button:
 		resume_button.pressed.connect(_resume)
@@ -23,6 +25,9 @@ func _ready() -> void:
 		restart_button.pressed.connect(_restart)
 	if menu_button:
 		menu_button.pressed.connect(_to_menu)
+
+func _play_button_click() -> void:
+	Sfx.play(Sfx.UI_CLICK)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):

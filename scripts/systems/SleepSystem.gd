@@ -102,6 +102,7 @@ func try_sleep() -> void:
 		return
 
 	is_sleeping = true
+	Sfx.play(Sfx.SLEEPING)
 	_previous_time_scale = GameClock.time_scale
 	GameClock.time_scale = sleep_time_multiplier
 	sleep_prompt.hide()
