@@ -1,8 +1,8 @@
-class_name Crop extends Node2D
+class_name Crop extends StaticBody2D
 
 signal destroyed
 
-const FOOT_Y := 4.0
+const FOOT_Y := 6.0
 const MOUND_HEIGHT := 8
 
 var data: CropData
@@ -13,6 +13,10 @@ var health := 1
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var growth: GrowthComponent = $GrowthComponent
 @onready var base: Sprite2D = $Base
+
+func _ready() -> void:
+	y_sort_enabled = true
+	base.z_index = -1
 
 func setup(crop_data: CropData) -> void:
 	data = crop_data
@@ -25,16 +29,18 @@ func _on_stage_changed(stage: int) -> void:
 	var tex := data.stage_textures[stage]
 	var w := tex.get_width()
 	var h := tex.get_height()
-	var mound: int = MOUND_HEIGHT
-	var m := clampi(mound, 0, h)
+	var m := clampi(MOUND_HEIGHT, 0, h)
 	var left := -w / 2.0
 
+	# Stalk: position.y sets the Y-sort line; offset draws the texture upward
 	sprite.texture = tex
 	sprite.centered = false
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(0, 0, w, h - m)
-	sprite.position = Vector2(left, FOOT_Y - h)
+	sprite.position = Vector2(0, FOOT_Y - m)
+	sprite.offset = Vector2(left, -h + m)
 
+	# Dirt base: stays flat on the ground below the player's feet
 	base.visible = m > 0
 	base.texture = tex
 	base.centered = false

@@ -14,7 +14,7 @@ radius = 27.0
 script = ExtResource("1_nh2m4")
 data = ExtResource("2_abqhh")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004537167]
+[node name="Animation" type="AnimatedSprite2D" parent="." unique_id=1229814116]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1406808711]
 position = Vector2(0, 9)
@@ -29,9 +29,9 @@ shape = SubResource("CircleShape2D_icqri")
 
 [node name="Hint" type="Label" parent="." unique_id=714747663]
 texture_filter = 1
-offset_left = -29.0
-offset_top = -48.0
-offset_right = 30.0
-offset_bottom = -25.0
+offset_left = -34.0
+offset_top = -42.0
+offset_right = 44.0
+offset_bottom = -19.0
 theme_override_fonts/font = ExtResource("3_rv78h")
 text = "TALK (F)"

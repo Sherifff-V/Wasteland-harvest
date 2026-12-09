@@ -7,7 +7,7 @@ signal game_started
 var environment_gradient: Gradient = preload("res://data/day_night_gradient.tres")
 var light_modifier: CanvasModulate = null
 
-const DAY_LENGTH := 60.0; 
+const DAY_LENGTH := 60.0;
 const NIGHT_LENGTH := 60.0;
 
 var day_count := 1;

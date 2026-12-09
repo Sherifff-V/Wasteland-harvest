@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3 uid="uid://bdip6eqgubc1h"]
+
+[ext_resource type="Texture2D" uid="uid://lf4d5stw6jd8" path="res://sprites/animations/npc_idle.png" id="1_1yade"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e1oqi"]
+atlas = ExtResource("1_1yade")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bbbqv"]
+atlas = ExtResource("1_1yade")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_krik4"]
+atlas = ExtResource("1_1yade")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86oim"]
+atlas = ExtResource("1_1yade")
+region = Rect2(96, 0, 32, 32)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e1oqi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bbbqv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_krik4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86oim")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]

@@ -2,14 +2,15 @@ class_name Npc extends CharacterBody2D
 
 @export var data: NpcData
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $Animation
 @onready var zone: Area2D = $InteractZone
 @onready var hint: Label = $Hint
 
 var _player: Node2D = null
 
 func _ready() -> void:
-	sprite.texture = data.texture
+	sprite.sprite_frames = data.sprite_frames
+	sprite.play("idle")
 	hint.hide()
 	zone.body_entered.connect(_on_body_entered)
 	zone.body_exited.connect(_on_body_exited)

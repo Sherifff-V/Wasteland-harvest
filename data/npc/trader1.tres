@@ -9,7 +9,7 @@
 [ext_resource type="Resource" uid="uid://dweuthu88y264" path="res://data/items/ammo_shell.tres" id="6_c2rcy"]
 [ext_resource type="Script" uid="uid://c4ewpdsoxyixl" path="res://scripts/npc/behaviors/TradeBehavior.gd" id="6_du6vh"]
 [ext_resource type="Resource" uid="uid://cjxm30isefoj4" path="res://data/items/Cucumber_seed.tres" id="6_jm5vo"]
-[ext_resource type="Texture2D" uid="uid://83ghwgn5ivp7" path="res://sprites/trade_placeholder.png" id="8_ufsow"]
+[ext_resource type="SpriteFrames" uid="uid://bdip6eqgubc1h" path="res://data/npc/trader_idle_frames.tres" id="10_c2rcy"]
 
 [sub_resource type="Resource" id="Resource_2cjbq"]
 script = ExtResource("3_jm5vo")
@@ -91,6 +91,6 @@ metadata/_custom_type_script = "uid://c4ewpdsoxyixl"
 script = ExtResource("1_hewy6")
 id = &"trader1"
 display_name = "John Wasteland"
-texture = ExtResource("8_ufsow")
+sprite_frames = ExtResource("10_c2rcy")
 greeting = "hi"
 behaviors = Array[ExtResource("1_q12ps")]([SubResource("Resource_5he1u")])

@@ -12,7 +12,7 @@
 [resource]
 script = ExtResource("1_m8o2h")
 id = &"cucumber_crop"
-stage_growth_time = 3.0
+stage_growth_time = 15.0
 max_health = 25
 stage_textures = Array[Texture2D]([ExtResource("3_l8rma"), ExtResource("4_7w83j"), ExtResource("5_7aq52"), ExtResource("6_0dutk"), ExtResource("7_7aq52"), ExtResource("8_0dutk")])
 offset = Vector2(0, -9)

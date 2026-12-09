@@ -70,7 +70,8 @@ func plant(cell: Vector2i, crop_data: CropData) -> bool:
 	crop.global_position = soil.to_global(soil.map_to_local(cell)) + Vector2(0, soil.tile_set.tile_size.y / 2.0 - Crop.FOOT_Y)
 	crop.setup(crop_data)
 	crops[cell] = crop
-	
+	print("Crop pos: ", crop.global_position, " | Sprite pos: ", crop.sprite.global_position, " | Player pos: ", player.global_position)
+
 	crop.destroyed.connect(_remove_crop.bind(cell))
 	var pf := get_tree().get_first_node_in_group("pathfinder") as GridPathfinder
 	if pf:

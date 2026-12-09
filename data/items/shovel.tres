@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("1_oyy78")
 ammo_id = &""
-damage = 7
+damage = 2
 cooldown = 1.5
 spread = 0.0
 durability = 100

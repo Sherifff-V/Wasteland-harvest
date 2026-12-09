@@ -703,31 +703,32 @@ motion_mode = 1
 script = ExtResource("1_jyhfs")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="World/Entities/Player" unique_id=81355650]
-position = Vector2(0, 12)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_muem4")
 
 [node name="Camera2D" type="Camera2D" parent="World/Entities/Player" unique_id=1751704670]
-position = Vector2(0, 4)
 zoom = Vector2(3, 3)
 
 [node name="HandRight" type="AnimatedSprite2D" parent="World/Entities/Player" unique_id=110733102]
 texture_filter = 1
-position = Vector2(0, 2)
+position = Vector2(0, -7)
 sprite_frames = ExtResource("17_ksmap")
 animation = &"idle_down"
 
 [node name="Body" type="AnimatedSprite2D" parent="World/Entities/Player" unique_id=105428363]
 texture_filter = 3
+position = Vector2(0, -9)
 sprite_frames = ExtResource("19_ygd8o")
 animation = &"idle_down"
 
 [node name="Head" type="AnimatedSprite2D" parent="World/Entities/Player" unique_id=1384202707]
+position = Vector2(0, -9)
 sprite_frames = ExtResource("20_2s0kr")
 animation = &"idle_down"
 
 [node name="HandLeft" type="AnimatedSprite2D" parent="World/Entities/Player" unique_id=1800157537]
 texture_filter = 1
-position = Vector2(0, 2)
+position = Vector2(0, -7)
 sprite_frames = ExtResource("21_xaipn")
 animation = &"idle_down"
 
@@ -792,6 +793,7 @@ right_hand = NodePath("../HandRight")
 y_sort_enabled = true
 
 [node name="Enemies" type="Node2D" parent="World/Entities" unique_id=827090988]
+z_index = -1
 y_sort_enabled = true
 
 [node name="Npcs" type="Node2D" parent="World/Entities" unique_id=2000506005]
