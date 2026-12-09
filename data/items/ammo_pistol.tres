@@ -6,7 +6,6 @@
 [resource]
 script = ExtResource("1_rek7p")
 id = &"ammo_pistol"
-display_name = "Патроны пистолета"
+display_name = "Pistol Ammo"
 icon = ExtResource("1_so3it")
-max_stack = 100
 metadata/_custom_type_script = "uid://cnhyvsimoy4pl"

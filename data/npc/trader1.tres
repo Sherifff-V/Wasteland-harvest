@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://tff86ber1vi3" path="res://scripts/inventory/ItemAmount.gd" id="3_jm5vo"]
 [ext_resource type="Resource" uid="uid://lls38ho4og1" path="res://data/items/Cucumber.tres" id="4_c2rcy"]
 [ext_resource type="Resource" uid="uid://dbgmp3y7eq1yp" path="res://data/items/ammo_pistol.tres" id="5_cgq54"]
+[ext_resource type="Resource" uid="uid://dweuthu88y264" path="res://data/items/ammo_shell.tres" id="6_c2rcy"]
 [ext_resource type="Script" uid="uid://c4ewpdsoxyixl" path="res://scripts/npc/behaviors/TradeBehavior.gd" id="6_du6vh"]
 [ext_resource type="Resource" uid="uid://cjxm30isefoj4" path="res://data/items/Cucumber_seed.tres" id="6_jm5vo"]
 [ext_resource type="Texture2D" uid="uid://83ghwgn5ivp7" path="res://sprites/trade_placeholder.png" id="8_ufsow"]
@@ -19,13 +20,31 @@ metadata/_custom_type_script = "uid://tff86ber1vi3"
 [sub_resource type="Resource" id="Resource_chjal"]
 script = ExtResource("3_jm5vo")
 item = ExtResource("5_cgq54")
-amount = 10
+amount = 12
 metadata/_custom_type_script = "uid://tff86ber1vi3"
 
 [sub_resource type="Resource" id="Resource_5poiv"]
 script = ExtResource("2_ufsow")
 cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_2cjbq")])
 reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_chjal")])
+metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
+
+[sub_resource type="Resource" id="Resource_ksmap"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("4_c2rcy")
+amount = 2
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_ygd8o"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("6_c2rcy")
+amount = 6
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_j4bwh"]
+script = ExtResource("2_ufsow")
+cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_ksmap")])
+reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_ygd8o")])
 metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
 
 [sub_resource type="Resource" id="Resource_v45lg"]
@@ -46,9 +65,26 @@ cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_v45lg")])
 reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_ky8g8")])
 metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
 
+[sub_resource type="Resource" id="Resource_xaipn"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("6_c2rcy")
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_ndrjj"]
+script = ExtResource("3_jm5vo")
+item = ExtResource("6_jm5vo")
+amount = 2
+metadata/_custom_type_script = "uid://tff86ber1vi3"
+
+[sub_resource type="Resource" id="Resource_2s0kr"]
+script = ExtResource("2_ufsow")
+cost = Array[ExtResource("3_jm5vo")]([SubResource("Resource_xaipn")])
+reward = Array[ExtResource("3_jm5vo")]([SubResource("Resource_ndrjj")])
+metadata/_custom_type_script = "uid://mpnb6h5ow4n1"
+
 [sub_resource type="Resource" id="Resource_5he1u"]
 script = ExtResource("6_du6vh")
-offers = Array[ExtResource("2_ufsow")]([SubResource("Resource_5poiv"), SubResource("Resource_2yb5a")])
+offers = Array[ExtResource("2_ufsow")]([SubResource("Resource_5poiv"), SubResource("Resource_j4bwh"), SubResource("Resource_2yb5a"), SubResource("Resource_2s0kr")])
 metadata/_custom_type_script = "uid://c4ewpdsoxyixl"
 
 [resource]

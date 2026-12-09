@@ -1,12 +1,11 @@
 [gd_resource type="Resource" script_class="ItemData" format=3 uid="uid://dweuthu88y264"]
 
 [ext_resource type="Script" uid="uid://cnhyvsimoy4pl" path="res://data/ItemData.gd" id="1_dy31n"]
-[ext_resource type="Texture2D" uid="uid://d38p50aaywmis" path="res://sprites/shotgun_attack.png" id="1_y6xgy"]
+[ext_resource type="Texture2D" uid="uid://c4vlx8l3yanrh" path="res://sprites/items/cartridge_shotgun.png" id="1_y6xgy"]
 
 [resource]
 script = ExtResource("1_dy31n")
 id = &"ammo_shell"
-display_name = "Патроны дробовика"
+display_name = "Shotgun Ammo"
 icon = ExtResource("1_y6xgy")
-max_stack = 64
 metadata/_custom_type_script = "uid://cnhyvsimoy4pl"

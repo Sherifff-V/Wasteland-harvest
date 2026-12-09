@@ -1,92 +1,187 @@
 class_name AnimationComponent extends Node
 
 @export var body_sprite: AnimatedSprite2D
-@export var left_hand: HandSprite
-@export var right_hand: HandSprite
-@export var idle_animation := &"idle"
-@export var walk_animation := &"walk"
+@export var head_sprite: AnimatedSprite2D
+@export var left_hand: AnimatedSprite2D
+@export var right_hand: AnimatedSprite2D
+
+@export var start_direction := &"down"
+
+@export var mirror_left_for_right := false
+
+@export_group("Head offset")
+@export var head_offset_down := Vector2(0, -1)
+@export var head_offset_up := Vector2(0, -1)
+@export var head_offset_left := Vector2(3, -1)
+@export var head_offset_right := Vector2(-3, -1)
+
+## draw order for each layer
+const LAYER_ORDER := {
+	&"down": [&"body", &"left_hand", &"right_hand", &"head"],
+	&"up": [&"left_hand", &"right_hand", &"body", &"head"],
+	&"left": [&"right_hand", &"body", &"left_hand", &"head"],
+	&"right": [&"body", &"left_hand", &"right_hand", &"head"],
+}
 
 @onready var body: Node2D = get_parent()
 
-var _hands: Array[HandSprite] = []
-var _using_hands := {}
-var _normal_anim: StringName = &"idle"
+var facing: StringName = &"down"
+
+var _state: StringName = &"idle"
 var _last := Vector2.ZERO
+var _layers: Array[AnimatedSprite2D] = []
+var _hands: Array[AnimatedSprite2D] = []
+var _using := {}
+var _applied_state: StringName = &""
+var _applied_dir: StringName = &""
+var _head_base := Vector2.ZERO
 
 func _ready() -> void:
 	_last = body.global_position
+	facing = start_direction
+	for s in [body_sprite, head_sprite, left_hand, right_hand]:
+		if s:
+			_layers.append(s)
 	for h in [left_hand, right_hand]:
 		if h:
 			_hands.append(h)
-	body_sprite.play(idle_animation)
-	for h in _hands:
-		h.animation_finished.connect(_on_hand_finished.bind(h))
-		_play_hand(h, idle_animation)
+			h.animation_finished.connect(_on_hand_finished.bind(h))
+	if head_sprite:
+		_head_base = head_sprite.position
+	_apply_head_offset()
+	_apply_layer_order.call_deferred()
+	_refresh()
 
 func _physics_process(_delta: float) -> void:
 	var move := body.global_position - _last
 	_last = body.global_position
 
-	var anim := walk_animation if move.length() > 0.1 else idle_animation
-	if not body_sprite.sprite_frames.has_animation(anim):
-		anim = idle_animation
-	_normal_anim = anim
-	if body_sprite.animation != anim:
-		body_sprite.play(anim)
-		for h in _hands:
-			if not _using_hands.has(h):
-				_play_hand(h, anim)
+	var moving := move.length() > 0.1
+	if moving and _using.is_empty():
+		_set_facing(_direction_of(move))
+	_state = &"walk" if moving else &"idle"
+	_refresh()
 
-	if absf(move.x) > 0.1 and _using_hands.is_empty():
-		_set_facing(move.x < 0.0)
 
-	for h in _hands:
-		_sync_hand(h)
-
-## Call this when an item is used
 func use_item(target_pos: Vector2 = Vector2.INF) -> void:
-	var animated: Array[HandSprite] = []
-	for h in _hands:
-		if h.has_use():
-			animated.append(h)
-	if animated.is_empty():
-		return
 	if target_pos.is_finite():
-		_set_facing(target_pos.x < body.global_position.x)
-	for h in animated:
-		_using_hands[h] = true
-		h.sprite_frames.set_animation_loop(h.use_animation, false)
-		h.play(h.use_animation)
-		h.set_frame_and_progress(0, 0.0)
-		h.set_kind(HandSprite.Kind.USE)
-
-func _on_hand_finished(h: HandSprite) -> void:
-	if not _using_hands.has(h) or h.animation != h.use_animation:
-		return
-	_using_hands.erase(h)
-	_play_hand(h, _normal_anim)
-	_sync_hand(h)
-
-func _play_hand(h: HandSprite, anim: StringName) -> void:
-	var played := anim if h.sprite_frames.has_animation(anim) else idle_animation
-	h.play(played)
-	h.set_kind(HandSprite.Kind.WALK if played == walk_animation else HandSprite.Kind.IDLE)
-
-func _set_facing(going_left: bool) -> void:
-	body_sprite.flip_h = not going_left
+		var to_target := target_pos - body.global_position
+		if to_target.length() > 1.0:
+			_set_facing(_direction_of(to_target))
+	_refresh()
+	var use_anim := StringName("use_%s" % _view())
 	for h in _hands:
-		h.flip_h = body_sprite.flip_h
-		h.apply_offset()
+		if h.sprite_frames and h.sprite_frames.has_animation(use_anim):
+			_using[h] = true
+			h.visible = true
+			h.flip_h = _mirrored()
+			h.sprite_frames.set_animation_loop(use_anim, false)
+			h.play(use_anim)
+			h.set_frame_and_progress(0, 0.0)
 
-func _sync_hand(h: HandSprite) -> void:
-	if _using_hands.has(h) or h.animation != body_sprite.animation:
+func _on_hand_finished(h: AnimatedSprite2D) -> void:
+	if not _using.has(h) or not String(h.animation).begins_with("use_"):
 		return
-	var same_length := h.sprite_frames.get_frame_count(h.animation) \
-		== body_sprite.sprite_frames.get_frame_count(body_sprite.animation)
-	if same_length and h.frame != body_sprite.frame:
+	_using.erase(h)
+	_play(h, _state, false)
+	# join the body's cycle again
+	if h.visible and _frame_count(h) == _frame_count(body_sprite):
 		h.set_frame_and_progress(body_sprite.frame, body_sprite.frame_progress)
 
-# TEMPORARY test: Space or Enter plays the use animation
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_accept"):
-		use_item()
+func _direction_of(v: Vector2) -> StringName:
+	if absf(v.x) > absf(v.y):
+		return &"right" if v.x > 0.0 else &"left"
+	if absf(v.y) > absf(v.x):
+		return &"down" if v.y > 0.0 else &"up"
+	return facing
+
+func _mirrored() -> bool:
+	return mirror_left_for_right and facing == &"right"
+
+func _view() -> StringName:
+	return &"left" if _mirrored() else facing
+
+func _set_facing(dir: StringName) -> void:
+	if dir == facing:
+		return
+	facing = dir
+	_apply_head_offset()
+	_apply_layer_order()
+
+func _refresh() -> void:
+	if _state == _applied_state and facing == _applied_dir:
+		return
+	var keep_frame := _state == _applied_state
+	_applied_state = _state
+	_applied_dir = facing
+	for layer in _layers:
+		if not _using.has(layer):
+			_play(layer, _state, keep_frame)
+
+func _play(layer: AnimatedSprite2D, state: StringName, keep_frame: bool) -> void:
+	var frames := layer.sprite_frames
+	if frames == null:
+		return
+	var view := _view()
+	var anim := StringName("%s_%s" % [state, view])
+	if not frames.has_animation(anim):
+		anim = StringName("idle_%s" % view)
+	layer.visible = frames.has_animation(anim)
+	layer.flip_h = _mirrored()
+	if not layer.visible:
+		return
+	if layer.animation == anim and layer.is_playing():
+		return
+	var old_count := _frame_count(layer)
+	var f := layer.frame
+	var p := layer.frame_progress
+	layer.play(anim)
+	if keep_frame and old_count == frames.get_frame_count(anim):
+		layer.set_frame_and_progress(f, p)
+
+func _frame_count(s: AnimatedSprite2D) -> int:
+	if s == null or s.sprite_frames == null or not s.sprite_frames.has_animation(s.animation):
+		return 0
+	return s.sprite_frames.get_frame_count(s.animation)
+
+func _apply_head_offset() -> void:
+	if head_sprite == null:
+		return
+	var off := Vector2.ZERO
+	match facing:
+		&"down":
+			off = head_offset_down
+		&"up":
+			off = head_offset_up
+		&"left":
+			off = head_offset_left
+		&"right":
+			off = head_offset_right
+	head_sprite.position = _head_base + off
+
+func _apply_layer_order() -> void:
+	if body_sprite == null:
+		return
+	var parent := body_sprite.get_parent()
+	var order: Array = LAYER_ORDER.get(_view(), LAYER_ORDER[&"down"])
+	var base := parent.get_child_count()
+	for l in _layers:
+		base = mini(base, l.get_index())
+	var i := 0
+	for layer_name in order:
+		var s := _layer_by_name(layer_name)
+		if s:
+			parent.move_child(s, base + i)
+			i += 1
+
+func _layer_by_name(layer_name: StringName) -> AnimatedSprite2D:
+	match layer_name:
+		&"body":
+			return body_sprite
+		&"head":
+			return head_sprite
+		&"left_hand":
+			return left_hand
+		&"right_hand":
+			return right_hand
+	return null

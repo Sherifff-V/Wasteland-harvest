@@ -29,14 +29,12 @@ func _on_stage_changed(stage: int) -> void:
 	var m := clampi(mound, 0, h)
 	var left := -w / 2.0
 
-	# the plant: everything above the dirt, Y-sorted against the player and enemies
 	sprite.texture = tex
 	sprite.centered = false
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(0, 0, w, h - m)
 	sprite.position = Vector2(left, FOOT_Y - h)
 
-	# the dirt: only the bottom rows, always drawn under everything (z_index = -1 in the scene)
 	base.visible = m > 0
 	base.texture = tex
 	base.centered = false

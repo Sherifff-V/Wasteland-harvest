@@ -27,9 +27,12 @@ func interact(cell: Vector2i, item: ItemData) -> void:
 				farm.harvest(cell)
 				if crop.current_stage <= crop.harvest_stage - 1:
 					ItemPickup.spawn(get_tree(), crop.harvest_item.id, crop.harvest_amount, selector.cell_to_world(cell))
+				elif crop.current_stage == crop.harvest_stage:
+					ItemPickup.spawn(get_tree(), crop.seed_item_id, floor(crop.seed_amount / 2), selector.cell_to_world(cell))
+					ItemPickup.spawn(get_tree(), crop.harvest_item.id, floor(crop.seed_amount / 2), selector.cell_to_world(cell))
+					
 				else:
-					var seed: ItemData = ItemDatabase.create_item(crop.seed_item_id)
-					ItemPickup.spawn(get_tree(), seed.id, crop.harvest_amount, selector.cell_to_world(cell))
+					ItemPickup.spawn(get_tree(), crop.seed_item_id, crop.seed_amount, selector.cell_to_world(cell))
 
 	
 	elif item.id == "hoe":
