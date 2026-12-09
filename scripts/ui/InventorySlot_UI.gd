@@ -10,7 +10,6 @@ class_name InventorySlot_UI extends TextureRect
 var inv_comp: InventoryComponent
 
 func _ready() -> void:
-	mouse_entered.connect(func(): Sfx.play(Sfx.UI_HOVER))
 	inv_comp = get_tree().get_first_node_in_group("player_inventory")
 	
 	if inv_comp:

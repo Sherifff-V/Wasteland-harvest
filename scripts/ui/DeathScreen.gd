@@ -13,6 +13,7 @@ func _ready() -> void:
 	hide()
 	for button in find_children("*", "Button", true, false):
 		button.pressed.connect(_play_button_click)
+		button.mouse_entered.connect(_play_button_hover)
 	
 	if restart_button:
 		restart_button.pressed.connect(_restart)
@@ -31,6 +32,9 @@ func _ready() -> void:
 
 func _play_button_click() -> void:
 	Sfx.play(Sfx.UI_CLICK)
+
+func _play_button_hover() -> void:
+	Sfx.play(Sfx.UI_HOVER)
 
 func _exit_tree() -> void:
 	var player := get_tree().get_first_node_in_group("player")

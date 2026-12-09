@@ -18,6 +18,7 @@ func _ready() -> void:
 	hide()
 	for button in find_children("*", "Button", true, false):
 		button.pressed.connect(_play_button_click)
+		button.mouse_entered.connect(_play_button_hover)
 
 	if resume_button:
 		resume_button.pressed.connect(_resume)
@@ -28,6 +29,9 @@ func _ready() -> void:
 
 func _play_button_click() -> void:
 	Sfx.play(Sfx.UI_CLICK)
+
+func _play_button_hover() -> void:
+	Sfx.play(Sfx.UI_HOVER)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event.is_action_pressed("ui_cancel"):
